@@ -14,6 +14,22 @@ statistique, et un assistant IA de premier niveau de support.
 
 ---
 
+## Aperçu
+
+### Tableau de bord
+![Tableau de bord](screenshots/dashboard.png)
+
+### Statistiques
+![Statistiques](screenshots/statistiques.png)
+
+### Création d'un ticket
+![Création d'un ticket](screenshots/creer-ticket.png)
+
+### Assistant IA
+![Assistant IA](screenshots/assistant-ia.png)
+
+---
+
 ## 🔧 Corrections apportées (relecture complète du projet)
 
 Le code a été relu intégralement (modèles, vues, formulaires, urls,
@@ -64,13 +80,14 @@ templates, CSS) et corrigé sur les points suivants :
 
 ## Sommaire
 
-1. [Stack technique](#stack-technique)
-2. [Fonctionnalités](#fonctionnalités)
-3. [Installation](#installation)
-4. [Comptes de démonstration](#comptes-de-démonstration)
-5. [Générer un an de données de démonstration](#générer-un-an-de-données-de-démonstration)
-6. [Structure du projet](#structure-du-projet)
-7. [Correspondance avec le diagramme de classes](#correspondance-avec-le-diagramme-de-classes)
+1. [Aperçu](#aperçu)
+2. [Stack technique](#stack-technique)
+3. [Fonctionnalités](#fonctionnalités)
+4. [Installation](#installation)
+5. [Comptes de démonstration](#comptes-de-démonstration)
+6. [Générer un an de données de démonstration](#générer-un-an-de-données-de-démonstration)
+7. [Structure du projet](#structure-du-projet)
+8. [Correspondance avec le diagramme de classes](#correspondance-avec-le-diagramme-de-classes)
 
 ---
 
