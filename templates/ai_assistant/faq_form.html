@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }}{% endblock %}
+{% block content %}
+<h1 class="hd-page-title mb-4">{{ titre }}</h1>
+<div class="hd-form-card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.question.label }}</label>
+      {{ form.question }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.mots_cles.label }}</label>
+      {{ form.mots_cles }}
+      <div class="form-text">Séparez les mots-clés par des virgules. Insensible à la casse.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.solution.label }}</label>
+      {{ form.solution }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.categorie.label }}</label>
+      {{ form.categorie }}
+    </div>
+    <div class="form-check mb-4">
+      {{ form.actif }}
+      <label class="form-check-label" style="font-size:.87rem;">{{ form.actif.label }}</label>
+    </div>
+    <button type="submit" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;">
+      <i class="bi bi-check-lg"></i> Enregistrer
+    </button>
+    <a href="{% url 'ai_assistant:liste_faq' %}" class="btn btn-outline-secondary">Annuler</a>
+  </form>
+</div>
+{% endblock %}

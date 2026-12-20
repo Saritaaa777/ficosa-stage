@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="hd-page-title">Notifications</h1>
+    <p class="hd-page-sub">Historique de toutes vos notifications</p>
+  </div>
+</div>
+
+<div class="hd-panel">
+  {% if notifications %}
+  <div class="table-responsive">
+  <table class="hd-table">
+    <thead><tr><th>Message</th><th>Ticket</th><th>Reçue le</th></tr></thead>
+    <tbody>
+      {% for notif in notifications %}
+      <tr{% if not notif.lu %} style="font-weight:600;"{% endif %}>
+        <td>{{ notif.message }}</td>
+        <td>
+          {% if notif.ticket %}
+            <a href="{% url 'tickets:detail_ticket' notif.ticket.pk %}" class="hd-ticket-id">#{{ notif.ticket.numero }}</a>
+          {% else %}
+            <span class="text-muted">—</span>
+          {% endif %}
+        </td>
+        <td class="hd-ticket-meta">{{ notif.date_creation|date:"d/m/Y H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="bi bi-bell" style="font-size:2.4rem;color:var(--hd-muted);"></i>
+    <p class="text-muted mt-3 mb-0">Vous n'avez aucune notification pour le moment.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

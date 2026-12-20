@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Créer un ticket{% endblock %}
+{% block content %}
+<h1 class="hd-page-title mb-1">Créer un ticket</h1>
+<p class="hd-page-sub mb-4">Décrivez votre problème, un technicien (ou notre assistant IA) vous répondra rapidement.</p>
+
+<div class="hd-form-card">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.titre.label }}</label>
+      {{ form.titre }}
+      <datalist id="hdTitreSuggestions"></datalist>
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.description.label }}</label>
+      {{ form.description }}
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.categorie.label }}</label>
+        {{ form.categorie }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.priorite.label }}</label>
+        {{ form.priorite }}
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-semibold d-block mb-2" style="font-size:.87rem;">{{ form.destinataire_souhaite.label }}</label>
+      <div class="row g-2">
+        {% for radio in form.destinataire_souhaite %}
+        <div class="col-md-6">
+          <label class="hd-choice-card d-flex align-items-start gap-2">
+            {{ radio.tag }}
+            <span>
+              <span class="d-block fw-semibold" style="font-size:.88rem;">
+                {% if radio.data.value == 'ia' %}<i class="bi bi-robot me-1" style="color:var(--hd-jaune);"></i>Assistant IA{% else %}<i class="bi bi-person-badge me-1" style="color:var(--hd-jaune);"></i>Technicien IT{% endif %}
+              </span>
+              <span class="d-block text-muted" style="font-size:.78rem;">
+                {% if radio.data.value == 'ia' %}Réponse immédiate si le problème est déjà documenté. Sinon, transfert automatique à un technicien.{% else %}Traitement humain directement, sans passer par l'assistant IA.{% endif %}
+              </span>
+            </span>
+          </label>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">Pièces jointes (facultatif)</label>
+      <input type="file" name="fichiers" class="form-control" multiple>
+      <div class="form-text">Images, PDF... plusieurs fichiers possibles.</div>
+    </div>
+    <button type="submit" class="btn w-100" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;">
+      <i class="bi bi-send"></i> Envoyer le ticket
+    </button>
+  </form>
+</div>
+
+<style>
+.hd-choice-card {
+  display: flex; align-items: flex-start; gap: 10px;
+  border: 1.5px solid var(--hd-border, #e5e0d5); border-radius: 10px;
+  padding: 12px 14px; cursor: pointer; height: 100%;
+  transition: border-color .15s, background-color .15s;
+}
+.hd-choice-card:has(input:checked) {
+  border-color: var(--hd-jaune); background: #fff8e6;
+}
+.hd-choice-card input[type="radio"] { margin-top: 3px; accent-color: var(--hd-jaune); }
+</style>
+
+<script>
+// Autocomplétion du champ Titre : propose des tickets déjà existants
+// dont le titre ressemble à ce qui est tapé (repérer un problème récurrent).
+const hdInputTitre = document.querySelector('[name="titre"]');
+const hdDatalist = document.getElementById('hdTitreSuggestions');
+let hdTimer = null;
+
+hdInputTitre.addEventListener('input', function () {
+  clearTimeout(hdTimer);
+  const valeur = this.value.trim();
+  if (valeur.length < 3) { hdDatalist.innerHTML = ''; return; }
+
+  hdTimer = setTimeout(async () => {
+    try {
+      const reponse = await fetch(`{% url 'tickets:suggestions_titre' %}?q=${encodeURIComponent(valeur)}`);
+      const data = await reponse.json();
+      hdDatalist.innerHTML = '';
+      (data.suggestions || []).forEach(s => {
+        const option = document.createElement('option');
+        option.value = s;
+        hdDatalist.appendChild(option);
+      });
+    } catch (err) { /* silencieux : l'autocomplétion n'est pas critique */ }
+  }, 250);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Utilisateurs{% endblock %}
+{% block content %}
+<div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="hd-page-title">Utilisateurs</h1>
+    <p class="hd-page-sub">Gérez les comptes et les rôles des employés Ficosa</p>
+  </div>
+  <a href="{% url 'accounts:creer_utilisateur' %}" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;">
+    <i class="bi bi-plus-lg"></i> Nouvel utilisateur
+  </a>
+</div>
+
+<div class="hd-panel">
+  <div class="table-responsive">
+  <table class="hd-table">
+    <thead><tr><th>Identifiant</th><th>Nom</th><th>Email</th><th>Rôle</th><th>Service</th><th>Actif</th><th></th></tr></thead>
+    <tbody>
+      {% for u in utilisateurs %}
+      <tr>
+        <td class="hd-ticket-title">{{ u.username }}</td>
+        <td>{{ u.get_full_name|default:"—" }}</td>
+        <td class="hd-ticket-meta">{{ u.email|default:"—" }}</td>
+        <td>
+          {% if u.role == 'admin' %}<span class="hd-pill pill-critique">{{ u.get_role_display }}</span>
+          {% elif u.role == 'technicien' %}<span class="hd-pill pill-en_cours">{{ u.get_role_display }}</span>
+          {% else %}<span class="hd-pill pill-moyenne">{{ u.get_role_display }}</span>{% endif %}
+        </td>
+        <td class="hd-ticket-meta">{{ u.service|default:"—" }}</td>
+        <td>{% if u.is_active %}<i class="bi bi-check-circle-fill" style="color:var(--hd-faible);"></i>{% else %}<i class="bi bi-x-circle-fill" style="color:var(--hd-critique);"></i>{% endif %}</td>
+        <td class="text-end">
+          <a href="{% url 'accounts:modifier_utilisateur' u.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <a href="{% url 'accounts:supprimer_utilisateur' u.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

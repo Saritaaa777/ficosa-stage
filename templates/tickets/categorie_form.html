@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }}{% endblock %}
+{% block content %}
+<h1 class="hd-page-title mb-4">{{ titre }}</h1>
+<div class="hd-form-card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.nom.label }}</label>
+      {{ form.nom }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.description.label }}</label>
+      {{ form.description }}
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-semibold" style="font-size:.87rem;">{{ form.icone.label }}</label>
+      {{ form.icone }}
+      <div class="form-text">Voir la liste complète sur <a href="https://icones.js.org/collection/bi" target="_blank">Bootstrap Icons</a>.</div>
+    </div>
+    <button type="submit" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;">
+      <i class="bi bi-check-lg"></i> Enregistrer
+    </button>
+    <a href="{% url 'tickets:liste_categories' %}" class="btn btn-outline-secondary">Annuler</a>
+  </form>
+</div>
+{% endblock %}

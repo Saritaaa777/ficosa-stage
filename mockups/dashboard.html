@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Desk — Tableau de bord</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<style>
+:root{
+  --hd-blue:#1d4ed8;
+  --hd-blue-light:#eef3ff;
+  --hd-blue-soft:#3b82f6;
+  --hd-bg:#f5f7fb;
+  --hd-card:#ffffff;
+  --hd-border:#e6e9f0;
+  --hd-text:#0f1729;
+  --hd-muted:#6b7280;
+  --hd-critique:#dc2626;
+  --hd-haute:#f59e0b;
+  --hd-moyenne:#3b82f6;
+  --hd-faible:#10b981;
+  --hd-nouveau:#3b82f6;
+  --hd-encours:#7c3aed;
+  --hd-attente:#f59e0b;
+  --hd-resolu:#10b981;
+  --hd-ferme:#6b7280;
+  --sidebar-w:250px;
+}
+*{box-sizing:border-box;}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--hd-bg);
+  color:var(--hd-text);
+  margin:0;
+}
+.hd-shell{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.hd-sidebar{
+  width:var(--sidebar-w);
+  background:#0f1c3f;
+  color:#c7d2e8;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+  padding:22px 16px;
+}
+.hd-brand{display:flex;align-items:center;gap:10px;padding:6px 8px 26px 8px;}
+.hd-brand-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--hd-blue-soft),var(--hd-blue));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;
+}
+.hd-brand-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;line-height:1.1;}
+.hd-brand-sub{font-size:.68rem;color:#8fa1c7;font-weight:500;letter-spacing:.03em;}
+.hd-nav{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px;}
+.hd-nav-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#5d6d94;font-weight:600;padding:16px 12px 8px;}
+.hd-nav a{
+  display:flex;align-items:center;gap:11px;
+  color:#c7d2e8;text-decoration:none;
+  padding:10px 12px;border-radius:9px;font-size:.895rem;font-weight:500;
+  transition:background .15s, color .15s;
+}
+.hd-nav a i{font-size:1.05rem;width:20px;text-align:center;color:#8296c2;}
+.hd-nav a:hover{background:#182a56;color:#fff;}
+.hd-nav a.active{background:var(--hd-blue);color:#fff;}
+.hd-nav a.active i{color:#fff;}
+.hd-sidebar-foot{margin-top:auto;padding:14px 12px;border-top:1px solid #1c2c56;font-size:.72rem;color:#5d6d94;}
+
+/* MAIN */
+.hd-main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.hd-topbar{
+  background:#fff;border-bottom:1px solid var(--hd-border);
+  padding:14px 28px;display:flex;align-items:center;gap:18px;
+  position:sticky;top:0;z-index:5;
+}
+.hd-search{
+  flex:1;max-width:420px;position:relative;
+}
+.hd-search input{
+  width:100%;border:1px solid var(--hd-border);background:var(--hd-bg);
+  border-radius:9px;padding:9px 14px 9px 38px;font-size:.87rem;
+}
+.hd-search i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--hd-muted);}
+.hd-topbar-right{margin-left:auto;display:flex;align-items:center;gap:18px;}
+.hd-bell{position:relative;color:var(--hd-muted);font-size:1.2rem;}
+.hd-bell .badge{position:absolute;top:-6px;right:-8px;background:var(--hd-critique);font-size:.6rem;padding:2px 5px;}
+.hd-user{display:flex;align-items:center;gap:10px;}
+.hd-avatar{
+  width:36px;height:36px;border-radius:50%;background:var(--hd-blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;
+}
+.hd-user-name{font-size:.85rem;font-weight:600;line-height:1.1;}
+.hd-user-role{font-size:.72rem;color:var(--hd-muted);}
+
+.hd-content{padding:26px 28px 40px;}
+.hd-page-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.5rem;margin:0;}
+.hd-page-sub{color:var(--hd-muted);font-size:.9rem;margin-top:2px;}
+
+/* STAT CARDS */
+.hd-stat{
+  background:var(--hd-card);border:1px solid var(--hd-border);border-radius:14px;
+  padding:18px 18px 16px;height:100%;border-left:4px solid var(--stat-color);
+  transition:transform .15s, box-shadow .15s;
+}
+.hd-stat:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(15,23,42,.15);}
+.hd-stat-top{display:flex;align-items:center;justify-content:space-between;}
+.hd-stat-icon{
+  width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb, var(--stat-color) 14%, white);color:var(--stat-color);font-size:1rem;
+}
+.hd-stat-value{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.75rem;font-weight:800;margin-top:12px;}
+.hd-stat-label{font-size:.82rem;color:var(--hd-muted);font-weight:500;}
+.hd-stat-delta{font-size:.72rem;font-weight:600;margin-top:6px;}
+
+/* PANELS */
+.hd-panel{background:var(--hd-card);border:1px solid var(--hd-border);border-radius:14px;padding:20px;height:100%;}
+.hd-panel-title{font-weight:700;font-size:.97rem;margin:0;}
+.hd-panel-sub{font-size:.78rem;color:var(--hd-muted);margin-top:1px;}
+.hd-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+
+/* TABLE */
+.hd-table{width:100%;border-collapse:collapse;font-size:.86rem;}
+.hd-table th{
+  text-align:left;color:var(--hd-muted);font-weight:600;font-size:.72rem;
+  text-transform:uppercase;letter-spacing:.04em;padding:0 10px 10px;border-bottom:1px solid var(--hd-border);
+}
+.hd-table td{padding:12px 10px;border-bottom:1px solid #f0f2f7;vertical-align:middle;}
+.hd-table tr:last-child td{border-bottom:none;}
+.hd-ticket-id{color:var(--hd-blue);font-weight:700;font-size:.82rem;}
+.hd-ticket-title{font-weight:600;}
+.hd-ticket-meta{color:var(--hd-muted);font-size:.78rem;}
+.hd-pill{padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;display:inline-block;}
+.pill-critique{background:#fde8e8;color:var(--hd-critique);}
+.pill-haute{background:#fef3e2;color:#b45309;}
+.pill-moyenne{background:#e7edff;color:var(--hd-blue);}
+.pill-faible{background:#e3faf0;color:#047857;}
+.pill-nouveau{background:#e7edff;color:var(--hd-blue);}
+.pill-encours{background:#f1e9ff;color:var(--hd-encours);}
+.pill-attente{background:#fef3e2;color:#b45309;}
+.pill-resolu{background:#e3faf0;color:#047857;}
+.pill-ferme{background:#eef0f4;color:var(--hd-muted);}
+.hd-mini-avatar{
+  width:28px;height:28px;border-radius:50%;background:var(--hd-blue-light);color:var(--hd-blue);
+  display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;margin-right:6px;
+}
+@media (max-width: 992px){
+  .hd-sidebar{position:fixed;left:-260px;height:100vh;z-index:20;}
+}
+</style>
+</head>
+<body>
+
+<div class="hd-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="hd-sidebar">
+    <div class="hd-brand">
+      <div class="hd-brand-mark"><i class="bi bi-headset"></i></div>
+      <div>
+        <div class="hd-brand-text">Help Desk</div>
+        <div class="hd-brand-sub">FICOSA INTERNATIONAL</div>
+      </div>
+    </div>
+
+    <div class="hd-nav-label">Général</div>
+    <ul class="hd-nav">
+      <li><a href="#" class="active"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a></li>
+      <li><a href="#"><i class="bi bi-ticket-detailed"></i> Tickets</a></li>
+      <li><a href="#"><i class="bi bi-plus-circle"></i> Créer un ticket</a></li>
+    </ul>
+
+    <div class="hd-nav-label">Gestion</div>
+    <ul class="hd-nav">
+      <li><a href="#"><i class="bi bi-people"></i> Utilisateurs</a></li>
+      <li><a href="#"><i class="bi bi-bar-chart-line"></i> Statistiques</a></li>
+      <li><a href="#"><i class="bi bi-gear"></i> Paramètres</a></li>
+    </ul>
+
+    <div class="hd-sidebar-foot">
+      <i class="bi bi-shield-check"></i> Connecté en tant qu'<strong style="color:#c7d2e8">Administrateur</strong>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="hd-main">
+
+    <!-- TOPBAR -->
+    <div class="hd-topbar">
+      <div class="hd-search">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Rechercher un ticket, un utilisateur...">
+      </div>
+      <div class="hd-topbar-right">
+        <div class="hd-bell">
+          <i class="bi bi-bell"></i>
+          <span class="badge rounded-pill">4</span>
+        </div>
+        <div class="hd-user">
+          <div class="hd-avatar">SM</div>
+          <div>
+            <div class="hd-user-name">Salma M.</div>
+            <div class="hd-user-role">Administrateur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="hd-content">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h1 class="hd-page-title">Tableau de bord</h1>
+          <p class="hd-page-sub">Vue d'ensemble des incidents IT — Ficosa International · mardi 2 juillet 2026</p>
+        </div>
+        <button class="btn btn-primary d-flex align-items-center gap-2" style="background:var(--hd-blue);border:none;border-radius:9px;padding:9px 16px;font-weight:600;font-size:.85rem;">
+          <i class="bi bi-plus-lg"></i> Nouveau ticket
+        </button>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl">
+          <div class="hd-stat" style="--stat-color:#1d4ed8;">
+            <div class="hd-stat-top">
+              <div><span class="hd-stat-label">Total tickets</span></div>
+              <div class="hd-stat-icon"><i class="bi bi-ticket-perforated"></i></div>
+            </div>
+            <div class="hd-stat-value">128</div>
+            <div class="hd-stat-delta" style="color:var(--hd-faible)"><i class="bi bi-arrow-up-short"></i> +12 cette semaine</div>
+          </div>
+        </div>
+        <div class="col-6 col-xl">
+          <div class="hd-stat" style="--stat-color:#3b82f6;">
+            <div class="hd-stat-top">
+              <div><span class="hd-stat-label">Ouverts</span></div>
+              <div class="hd-stat-icon"><i class="bi bi-envelope-open"></i></div>
+            </div>
+            <div class="hd-stat-value">34</div>
+            <div class="hd-stat-delta text-muted">En attente de traitement</div>
+          </div>
+        </div>
+        <div class="col-6 col-xl">
+          <div class="hd-stat" style="--stat-color:#7c3aed;">
+            <div class="hd-stat-top">
+              <div><span class="hd-stat-label">En cours</span></div>
+              <div class="hd-stat-icon"><i class="bi bi-arrow-repeat"></i></div>
+            </div>
+            <div class="hd-stat-value">21</div>
+            <div class="hd-stat-delta text-muted">Pris en charge</div>
+          </div>
+        </div>
+        <div class="col-6 col-xl">
+          <div class="hd-stat" style="--stat-color:#10b981;">
+            <div class="hd-stat-top">
+              <div><span class="hd-stat-label">Résolus</span></div>
+              <div class="hd-stat-icon"><i class="bi bi-check-circle"></i></div>
+            </div>
+            <div class="hd-stat-value">65</div>
+            <div class="hd-stat-delta" style="color:var(--hd-faible)"><i class="bi bi-arrow-up-short"></i> Ce mois-ci</div>
+          </div>
+        </div>
+        <div class="col-6 col-xl">
+          <div class="hd-stat" style="--stat-color:#dc2626;">
+            <div class="hd-stat-top">
+              <div><span class="hd-stat-label">Critiques</span></div>
+              <div class="hd-stat-icon"><i class="bi bi-exclamation-triangle"></i></div>
+            </div>
+            <div class="hd-stat-value">8</div>
+            <div class="hd-stat-delta" style="color:var(--hd-critique)">Nécessitent une action</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 1 -->
+      <div class="row g-3 mb-3">
+        <div class="col-lg-8">
+          <div class="hd-panel">
+            <div class="hd-panel-head">
+              <div>
+                <p class="hd-panel-title mb-0">Tendance des tickets</p>
+                <p class="hd-panel-sub">Volume quotidien — 7 derniers jours</p>
+              </div>
+            </div>
+            <canvas id="trendChart" height="90"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="hd-panel">
+            <div class="hd-panel-head">
+              <div>
+                <p class="hd-panel-title mb-0">Par priorité</p>
+                <p class="hd-panel-sub">Répartition actuelle</p>
+              </div>
+            </div>
+            <canvas id="priorityChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 2 -->
+      <div class="row g-3 mb-3">
+        <div class="col-lg-6">
+          <div class="hd-panel">
+            <div class="hd-panel-head">
+              <div>
+                <p class="hd-panel-title mb-0">Par catégorie</p>
+                <p class="hd-panel-sub">Réseau, matériel, logiciel...</p>
+              </div>
+            </div>
+            <canvas id="categoryChart" height="180"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hd-panel">
+            <div class="hd-panel-head">
+              <div>
+                <p class="hd-panel-title mb-0">Charge par technicien</p>
+                <p class="hd-panel-sub">Tickets assignés en cours</p>
+              </div>
+            </div>
+            <canvas id="techChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT TICKETS -->
+      <div class="hd-panel">
+        <div class="hd-panel-head">
+          <div>
+            <p class="hd-panel-title mb-0">Derniers tickets</p>
+            <p class="hd-panel-sub">Signalements les plus récents</p>
+          </div>
+          <a href="#" style="font-size:.83rem;font-weight:600;color:var(--hd-blue);text-decoration:none;">Voir tout <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="table-responsive">
+        <table class="hd-table">
+          <thead>
+            <tr><th>Ticket</th><th>Catégorie</th><th>Priorité</th><th>Statut</th><th>Assigné à</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="hd-ticket-id">#INC-0128</div>
+                <div class="hd-ticket-title">Impossible d'accéder au VPN</div>
+                <div class="hd-ticket-meta">Ahmed Bennani · il y a 12 min</div>
+              </td>
+              <td>Réseau</td>
+              <td><span class="hd-pill pill-critique">Critique</span></td>
+              <td><span class="hd-pill pill-nouveau">Nouveau</span></td>
+              <td><span class="hd-mini-avatar">—</span><span class="text-muted">Non assigné</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="hd-ticket-id">#INC-0127</div>
+                <div class="hd-ticket-title">Écran de l'ordinateur portable défectueux</div>
+                <div class="hd-ticket-meta">Salma Idrissi · il y a 40 min</div>
+              </td>
+              <td>Matériel</td>
+              <td><span class="hd-pill pill-haute">Haute</span></td>
+              <td><span class="hd-pill pill-encours">En cours</span></td>
+              <td><span class="hd-mini-avatar">YK</span>Youssef K.</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="hd-ticket-id">#INC-0126</div>
+                <div class="hd-ticket-title">Installation d'Office 365 requise</div>
+                <div class="hd-ticket-meta">Karim Fassi · il y a 2 h</div>
+              </td>
+              <td>Logiciel</td>
+              <td><span class="hd-pill pill-moyenne">Moyenne</span></td>
+              <td><span class="hd-pill pill-attente">En attente</span></td>
+              <td><span class="hd-mini-avatar">RL</span>Rania L.</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="hd-ticket-id">#INC-0125</div>
+                <div class="hd-ticket-title">Imprimante service qualité hors ligne</div>
+                <div class="hd-ticket-meta">Nadia Amrani · il y a 3 h</div>
+              </td>
+              <td>Matériel</td>
+              <td><span class="hd-pill pill-faible">Faible</span></td>
+              <td><span class="hd-pill pill-resolu">Résolu</span></td>
+              <td><span class="hd-mini-avatar">YK</span>Youssef K.</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="hd-ticket-id">#INC-0124</div>
+                <div class="hd-ticket-title">Mot de passe compte Windows expiré</div>
+                <div class="hd-ticket-meta">Hicham Benali · hier</div>
+              </td>
+              <td>Compte</td>
+              <td><span class="hd-pill pill-faible">Faible</span></td>
+              <td><span class="hd-pill pill-ferme">Fermé</span></td>
+              <td><span class="hd-mini-avatar">RL</span>Rania L.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const fontDefault = "Inter";
+Chart.defaults.font.family = fontDefault;
+Chart.defaults.color = '#6b7280';
+
+new Chart(document.getElementById('trendChart'), {
+  type:'line',
+  data:{
+    labels:['Ven 26','Sam 27','Dim 28','Lun 29','Mar 30','Mer 1','Jeu 2'],
+    datasets:[
+      {label:'Ouverts', data:[9,5,4,14,17,12,10], borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,.08)', tension:.4, fill:true, pointRadius:3},
+      {label:'Résolus', data:[6,4,3,10,13,15,11], borderColor:'#10b981', backgroundColor:'rgba(16,185,129,.08)', tension:.4, fill:true, pointRadius:3},
+    ]
+  },
+  options:{
+    plugins:{legend:{position:'bottom', labels:{usePointStyle:true, boxWidth:8}}},
+    scales:{y:{beginAtZero:true, grid:{color:'#f0f2f7'}}, x:{grid:{display:false}}}
+  }
+});
+
+new Chart(document.getElementById('priorityChart'), {
+  type:'doughnut',
+  data:{
+    labels:['Faible','Moyenne','Haute','Critique'],
+    datasets:[{data:[38,45,29,16], backgroundColor:['#10b981','#3b82f6','#f59e0b','#dc2626'], borderWidth:0}]
+  },
+  options:{cutout:'68%', plugins:{legend:{position:'bottom', labels:{usePointStyle:true, boxWidth:8, padding:14}}}}
+});
+
+new Chart(document.getElementById('categoryChart'), {
+  type:'bar',
+  data:{
+    labels:['Réseau','Matériel','Logiciel','Compte','Imprimante'],
+    datasets:[{data:[31,27,24,19,12], backgroundColor:'#1d4ed8', borderRadius:6, maxBarThickness:26}]
+  },
+  options:{indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{grid:{color:'#f0f2f7'}}, y:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('techChart'), {
+  type:'bar',
+  data:{
+    labels:['Youssef K.','Rania L.','Mehdi T.','Sara B.'],
+    datasets:[{data:[14,11,9,7], backgroundColor:'#7c3aed', borderRadius:6, maxBarThickness:30}]
+  },
+  options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, grid:{color:'#f0f2f7'}}, x:{grid:{display:false}}}}
+});
+</script>
+</body>
+</html>

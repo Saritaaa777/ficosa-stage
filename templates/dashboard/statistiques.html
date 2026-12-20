@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Statistiques{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center gap-2 mb-4 flex-wrap">
+  <h1 class="hd-page-title mb-0">Statistiques</h1>
+  <span class="hd-pill pill-moyenne">{{ total }} tickets au total</span>
+  <span class="hd-ticket-meta ms-auto"><i class="bi bi-arrow-repeat"></i> Mise à jour automatique</span>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl-3">
+    <div class="hd-stat" style="--stat-color:#111318;">
+      <div class="hd-stat-top"><span class="hd-stat-label">Total tickets</span><div class="hd-stat-icon"><i class="bi bi-ticket-perforated"></i></div></div>
+      <div class="hd-stat-value" id="statTotal">{{ total }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="hd-stat" style="--stat-color:#F5B301;">
+      <div class="hd-stat-top"><span class="hd-stat-label">Ouverts</span><div class="hd-stat-icon"><i class="bi bi-envelope-open"></i></div></div>
+      <div class="hd-stat-value" id="statOuverts">{{ ouverts }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="hd-stat" style="--stat-color:#10b981;">
+      <div class="hd-stat-top"><span class="hd-stat-label">Résolus</span><div class="hd-stat-icon"><i class="bi bi-check-circle"></i></div></div>
+      <div class="hd-stat-value" id="statResolus">{{ resolus }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="hd-stat" style="--stat-color:#dc2626;">
+      <div class="hd-stat-top"><span class="hd-stat-label">Critiques</span><div class="hd-stat-icon"><i class="bi bi-exclamation-triangle"></i></div></div>
+      <div class="hd-stat-value" id="statCritiques">{{ critiques }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="hd-panel d-flex align-items-center gap-3">
+      <div class="hd-stat-icon" style="--stat-color:#111318;background:#eeece5;color:#111318;width:44px;height:44px;font-size:1.2rem;"><i class="bi bi-stopwatch"></i></div>
+      <div>
+        <div class="hd-panel-sub mb-0">Temps moyen de résolution</div>
+        <div class="hd-stat-value" style="font-size:1.3rem;" id="statTempsMoyen">{{ temps_moyen_heures }} h</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="hd-panel d-flex align-items-center gap-3">
+      <div class="hd-stat-icon" style="--stat-color:#F5B301;background:#fff6e0;color:#b8860b;width:44px;height:44px;font-size:1.2rem;"><i class="bi bi-calendar-plus"></i></div>
+      <div>
+        <div class="hd-panel-sub mb-0">Créés aujourd'hui</div>
+        <div class="hd-stat-value" style="font-size:1.3rem;" id="statAujourdhui">{{ tickets_aujourdhui }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="hd-panel d-flex align-items-center gap-3">
+      <div class="hd-stat-icon" style="--stat-color:#10b981;background:#e3faf0;color:#10b981;width:44px;height:44px;font-size:1.2rem;"><i class="bi bi-calendar-check"></i></div>
+      <div>
+        <div class="hd-panel-sub mb-0">Résolus aujourd'hui</div>
+        <div class="hd-stat-value" style="font-size:1.3rem;" id="statResolusAujourdhui">{{ resolus_aujourdhui }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-4">
+    <div class="hd-panel">
+      <p class="hd-panel-title mb-3">Répartition par statut</p>
+      <canvas id="statutChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="hd-panel">
+      <p class="hd-panel-title mb-3">Répartition par priorité</p>
+      <canvas id="prioriteChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="hd-panel text-center">
+      <p class="hd-panel-title mb-3">Taux de résolution</p>
+      <div style="position:relative;max-width:220px;margin:0 auto;">
+        <canvas id="tauxChart" height="180"></canvas>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.6rem;" id="statTaux">{{ pourcentage_resolus }}%</div>
+          <div style="font-size:.72rem;color:var(--hd-muted);">résolus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6">
+    <div class="hd-panel">
+      <p class="hd-panel-title mb-3">Tickets par catégorie</p>
+      <canvas id="categorieChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="hd-panel">
+      <p class="hd-panel-title mb-3">Évolution des tickets (14 derniers jours)</p>
+      <canvas id="evolutionChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-4">
+    <div class="hd-panel">
+      <p class="hd-panel-title mb-3">Tickets créés par mois</p>
+      <canvas id="moisChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="hd-panel">
+      <p class="hd-panel-title mb-3">Top 5 catégories</p>
+      <canvas id="topCategorieChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="hd-panel">
+      <p class="hd-panel-title mb-3">Top 5 techniciens</p>
+      <canvas id="topTechnicienChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+{{ statut_labels|json_script:"data-statut-labels" }}
+{{ statut_data|json_script:"data-statut-data" }}
+{{ priorite_labels|json_script:"data-priorite-labels" }}
+{{ priorite_data|json_script:"data-priorite-data" }}
+{{ categorie_labels|json_script:"data-categorie-labels" }}
+{{ categorie_data|json_script:"data-categorie-data" }}
+{{ top_categorie_labels|json_script:"data-top-categorie-labels" }}
+{{ top_categorie_data|json_script:"data-top-categorie-data" }}
+{{ technicien_labels|json_script:"data-technicien-labels" }}
+{{ technicien_data|json_script:"data-technicien-data" }}
+{{ evolution_labels|json_script:"data-evolution-labels" }}
+{{ evolution_data|json_script:"data-evolution-data" }}
+{{ mois_labels|json_script:"data-mois-labels" }}
+{{ mois_data|json_script:"data-mois-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vendor/chart.umd.js' %}"></script>
+<script>
+if (typeof Chart === 'undefined') {
+  console.error("Chart.js n'a pas pu être chargé depuis /static/js/vendor/chart.umd.js — vérifiez que 'python manage.py collectstatic' a été lancé si vous êtes en production, et que STATICFILES_DIRS pointe bien vers le dossier static/.");
+}
+</script>
+<script>
+Chart.defaults.font.family = "Inter";
+Chart.defaults.color = '#6b7280';
+const lire = (id) => JSON.parse(document.getElementById(id).textContent);
+
+const PALETTE_STATUT = { 'Nouveau': '#F5B301', 'Analyse IA': '#eab308', 'En cours': '#7c3aed', 'En attente': '#f59e0b', 'Résolu': '#10b981', 'Fermé': '#6b7280' };
+const PALETTE_PRIORITE = ['#10b981', '#F5B301', '#f59e0b', '#dc2626'];
+
+function couleursStatut(labels) { return labels.map(l => PALETTE_STATUT[l] || '#111318'); }
+
+const graphiques = {};
+
+try {
+
+graphiques.statut = new Chart(document.getElementById('statutChart'), {
+  type: 'doughnut',
+  data: { labels: lire('data-statut-labels'), datasets: [{ data: lire('data-statut-data'), backgroundColor: couleursStatut(lire('data-statut-labels')), borderWidth: 0 }] },
+  options: { cutout: '68%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } } }
+});
+
+graphiques.priorite = new Chart(document.getElementById('prioriteChart'), {
+  type: 'doughnut',
+  data: { labels: lire('data-priorite-labels'), datasets: [{ data: lire('data-priorite-data'), backgroundColor: PALETTE_PRIORITE, borderWidth: 0 }] },
+  options: { cutout: '68%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } } }
+});
+
+graphiques.taux = new Chart(document.getElementById('tauxChart'), {
+  type: 'doughnut',
+  data: { labels: ['Résolus', 'Restants'], datasets: [{ data: [{{ pourcentage_resolus }}, 100 - {{ pourcentage_resolus }}], backgroundColor: ['#10b981', '#eeece5'], borderWidth: 0 }] },
+  options: { cutout: '75%', plugins: { legend: { display: false }, tooltip: { enabled: false } } }
+});
+
+graphiques.categorie = new Chart(document.getElementById('categorieChart'), {
+  type: 'bar',
+  data: { labels: lire('data-categorie-labels'), datasets: [{ data: lire('data-categorie-data'), backgroundColor: '#111318', borderRadius: 6, maxBarThickness: 30 }] },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#eeece5' } }, x: { grid: { display: false } } } }
+});
+
+graphiques.evolution = new Chart(document.getElementById('evolutionChart'), {
+  type: 'line',
+  data: { labels: lire('data-evolution-labels'), datasets: [{ label: 'Tickets créés', data: lire('data-evolution-data'), borderColor: '#F5B301', backgroundColor: 'rgba(245,179,1,.15)', tension: .4, fill: true, pointRadius: 3 }] },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#eeece5' } }, x: { grid: { display: false } } } }
+});
+
+graphiques.mois = new Chart(document.getElementById('moisChart'), {
+  type: 'bar',
+  data: { labels: lire('data-mois-labels'), datasets: [{ data: lire('data-mois-data'), backgroundColor: '#F5B301', borderRadius: 6, maxBarThickness: 22 }] },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#eeece5' } }, x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45 } } } }
+});
+
+graphiques.topCategorie = new Chart(document.getElementById('topCategorieChart'), {
+  type: 'bar',
+  data: { labels: lire('data-top-categorie-labels'), datasets: [{ data: lire('data-top-categorie-data'), backgroundColor: '#dc2626', borderRadius: 6, maxBarThickness: 26 }] },
+  options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, grid: { color: '#eeece5' } }, y: { grid: { display: false } } } }
+});
+
+graphiques.topTechnicien = new Chart(document.getElementById('topTechnicienChart'), {
+  type: 'bar',
+  data: { labels: lire('data-technicien-labels'), datasets: [{ data: lire('data-technicien-data'), backgroundColor: '#10b981', borderRadius: 6, maxBarThickness: 26 }] },
+  options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, grid: { color: '#eeece5' } }, y: { grid: { display: false } } } }
+});
+
+} catch (err) {
+  console.error("Erreur lors de la création des graphiques Statistiques :", err);
+}
+
+async function rafraichirStatistiques() {
+  try {
+    const reponse = await fetch("{% url 'dashboard:api_statistiques' %}");
+    if (!reponse.ok) return;
+    const d = await reponse.json();
+
+    document.getElementById('statTotal').textContent = d.total;
+    document.getElementById('statOuverts').textContent = d.ouverts;
+    document.getElementById('statResolus').textContent = d.resolus;
+    document.getElementById('statCritiques').textContent = d.critiques;
+    document.getElementById('statTempsMoyen').textContent = d.temps_moyen_heures + ' h';
+    document.getElementById('statAujourdhui').textContent = d.tickets_aujourdhui;
+    document.getElementById('statResolusAujourdhui').textContent = d.resolus_aujourdhui;
+    document.getElementById('statTaux').textContent = d.pourcentage_resolus + '%';
+
+    graphiques.statut.data.labels = d.statut_labels;
+    graphiques.statut.data.datasets[0].data = d.statut_data;
+    graphiques.statut.data.datasets[0].backgroundColor = couleursStatut(d.statut_labels);
+    graphiques.statut.update();
+
+    graphiques.priorite.data.labels = d.priorite_labels;
+    graphiques.priorite.data.datasets[0].data = d.priorite_data;
+    graphiques.priorite.update();
+
+    graphiques.taux.data.datasets[0].data = [d.pourcentage_resolus, 100 - d.pourcentage_resolus];
+    graphiques.taux.update();
+
+    graphiques.categorie.data.labels = d.categorie_labels;
+    graphiques.categorie.data.datasets[0].data = d.categorie_data;
+    graphiques.categorie.update();
+
+    graphiques.evolution.data.labels = d.evolution_labels;
+    graphiques.evolution.data.datasets[0].data = d.evolution_data;
+    graphiques.evolution.update();
+
+    graphiques.mois.data.labels = d.mois_labels;
+    graphiques.mois.data.datasets[0].data = d.mois_data;
+    graphiques.mois.update();
+
+    graphiques.topCategorie.data.labels = d.top_categorie_labels;
+    graphiques.topCategorie.data.datasets[0].data = d.top_categorie_data;
+    graphiques.topCategorie.update();
+
+    graphiques.topTechnicien.data.labels = d.technicien_labels;
+    graphiques.topTechnicien.data.datasets[0].data = d.technicien_data;
+    graphiques.topTechnicien.update();
+  } catch (err) { /* silencieux */ }
+}
+
+setInterval(rafraichirStatistiques, 10000);
+</script>
+{% endblock %}

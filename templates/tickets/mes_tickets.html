@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Mes tickets{% endblock %}
+{% block content %}
+<div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="hd-page-title">Mes tickets</h1>
+    <p class="hd-page-sub">Historique de vos demandes de support IT</p>
+  </div>
+  <a href="{% url 'tickets:creer_ticket' %}" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;">
+    <i class="bi bi-plus-lg"></i> Nouveau ticket
+  </a>
+</div>
+
+<div class="hd-panel">
+  {% if tickets %}
+  <div class="table-responsive">
+  <table class="hd-table">
+    <thead><tr><th>Ticket</th><th>Catégorie</th><th>Priorité</th><th>Statut</th><th>Créé le</th></tr></thead>
+    <tbody>
+      {% for ticket in tickets %}
+      <tr>
+        <td>
+          <a href="{% url 'tickets:detail_ticket' ticket.pk %}" class="hd-ticket-id">#{{ ticket.numero }}</a>
+          <div class="hd-ticket-title">{{ ticket.titre }}</div>
+        </td>
+        <td>{{ ticket.categorie.nom }}</td>
+        <td><span class="hd-pill pill-{{ ticket.priorite }}">{{ ticket.get_priorite_display }}</span></td>
+        <td><span class="hd-pill pill-{{ ticket.statut }}">{{ ticket.get_statut_display }}</span></td>
+        <td class="hd-ticket-meta">{{ ticket.date_creation|date:"d/m/Y H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="bi bi-inbox" style="font-size:2.4rem;color:var(--hd-muted);"></i>
+    <p class="text-muted mt-3 mb-3">Vous n'avez encore créé aucun ticket.</p>
+    <a href="{% url 'tickets:creer_ticket' %}" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);">Créer mon premier ticket</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

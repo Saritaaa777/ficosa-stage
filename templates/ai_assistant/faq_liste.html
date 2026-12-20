@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}FAQ Assistant IA{% endblock %}
+{% block content %}
+<div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="hd-page-title">FAQ de l'assistant IA</h1>
+    <p class="hd-page-sub">Ces règles servent de secours quand aucune clé Gemini n'est configurée (ou en complément)</p>
+  </div>
+  <a href="{% url 'ai_assistant:creer_faq' %}" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;">
+    <i class="bi bi-plus-lg"></i> Ajouter une réponse
+  </a>
+</div>
+
+<div class="hd-panel">
+  <div class="table-responsive">
+  <table class="hd-table">
+    <thead><tr><th>Question</th><th>Mots-clés</th><th>Solution</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+      {% for entree in entrees %}
+      <tr>
+        <td class="hd-ticket-title">{{ entree.question|default:"—" }}</td>
+        <td class="hd-ticket-meta">{{ entree.mots_cles }}</td>
+        <td class="hd-ticket-meta">{{ entree.solution|truncatechars:50 }}</td>
+        <td>{% if entree.actif %}<i class="bi bi-check-circle-fill" style="color:var(--hd-faible);"></i>{% else %}<i class="bi bi-x-circle-fill" style="color:var(--hd-muted);"></i>{% endif %}</td>
+        <td class="text-end">
+          <a href="{% url 'ai_assistant:modifier_faq' entree.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <a href="{% url 'ai_assistant:supprimer_faq' entree.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-center text-muted py-4">Aucune réponse automatique pour l'instant.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

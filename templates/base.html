@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Help Desk{% endblock %} — Ficosa</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="{% static 'css/style.css' %}" rel="stylesheet">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="hd-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="hd-sidebar">
+    <a href="{% if user.est_admin %}{% url 'dashboard:tableau_de_bord' %}{% elif user.est_technicien %}{% url 'tickets:liste_technicien' %}{% else %}{% url 'tickets:mes_tickets' %}{% endif %}" class="hd-brand">
+      <div class="hd-brand-mark"><img src="{% static 'img/ficosa-logo.svg' %}" alt="Ficosa International"></div>
+      <div>
+        <div class="hd-brand-text">Help Desk</div>
+        <div class="hd-brand-sub">FICOSA INTERNATIONAL</div>
+      </div>
+    </a>
+
+    <div class="hd-nav-label">Général</div>
+    <ul class="hd-nav">
+      {% if user.est_admin %}
+      <li><a href="{% url 'dashboard:tableau_de_bord' %}" class="{% if request.resolver_match.view_name == 'dashboard:tableau_de_bord' %}active{% endif %}"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a></li>
+      <li><a href="{% url 'dashboard:statistiques' %}" class="{% if request.resolver_match.view_name == 'dashboard:statistiques' %}active{% endif %}"><i class="bi bi-bar-chart-line"></i> Statistiques</a></li>
+      <li><a href="{% url 'tickets:liste_technicien' %}" class="{% if request.resolver_match.view_name == 'tickets:liste_technicien' %}active{% endif %}"><i class="bi bi-ticket-detailed"></i> Tous les tickets</a></li>
+      <li><a href="{% url 'tickets:mes_tickets' %}" class="{% if request.resolver_match.view_name == 'tickets:mes_tickets' %}active{% endif %}"><i class="bi bi-person-lines-fill"></i> Mes tickets créés</a></li>
+      <li><a href="{% url 'tickets:creer_ticket' %}" class="{% if request.resolver_match.view_name == 'tickets:creer_ticket' %}active{% endif %}"><i class="bi bi-plus-circle"></i> Créer un ticket</a></li>
+      {% elif user.est_technicien %}
+      <li><a href="{% url 'dashboard:tableau_de_bord' %}" class="{% if request.resolver_match.view_name == 'dashboard:tableau_de_bord' %}active{% endif %}"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a></li>
+      <li><a href="{% url 'dashboard:statistiques' %}" class="{% if request.resolver_match.view_name == 'dashboard:statistiques' %}active{% endif %}"><i class="bi bi-bar-chart-line"></i> Statistiques</a></li>
+      <li><a href="{% url 'tickets:liste_technicien' %}" class="{% if request.resolver_match.view_name == 'tickets:liste_technicien' %}active{% endif %}"><i class="bi bi-ticket-detailed"></i> Tous les tickets</a></li>
+      {% else %}
+      <li><a href="{% url 'tickets:mes_tickets' %}" class="{% if request.resolver_match.view_name == 'tickets:mes_tickets' %}active{% endif %}"><i class="bi bi-ticket-detailed"></i> Mes tickets</a></li>
+      <li><a href="{% url 'tickets:creer_ticket' %}" class="{% if request.resolver_match.view_name == 'tickets:creer_ticket' %}active{% endif %}"><i class="bi bi-plus-circle"></i> Créer un ticket</a></li>
+      {% endif %}
+      <li><a href="{% url 'ai_assistant:page_assistant' %}" class="{% if request.resolver_match.view_name == 'ai_assistant:page_assistant' %}active{% endif %}"><i class="bi bi-robot"></i> Assistant IA</a></li>
+    </ul>
+
+    {% if user.est_admin %}
+    <div class="hd-nav-label">Administration</div>
+    <ul class="hd-nav">
+      <li><a href="{% url 'accounts:liste_utilisateurs' %}" class="{% if 'utilisateur' in request.resolver_match.view_name %}active{% endif %}"><i class="bi bi-people"></i> Utilisateurs</a></li>
+      <li><a href="{% url 'tickets:liste_categories' %}" class="{% if 'categorie' in request.resolver_match.view_name %}active{% endif %}"><i class="bi bi-tags"></i> Catégories</a></li>
+      <li><a href="{% url 'ai_assistant:liste_faq' %}" class="{% if 'faq' in request.resolver_match.view_name %}active{% endif %}"><i class="bi bi-robot"></i> FAQ Assistant IA</a></li>
+    </ul>
+    {% endif %}
+
+    <div class="hd-sidebar-foot">
+      <i class="bi bi-shield-check"></i> Connecté en tant qu'<strong style="color:#c7d2e8">{{ user.get_role_display }}</strong>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="hd-main">
+    <div class="hd-topbar">
+      <div></div>
+      <div class="hd-topbar-right">
+        <div class="hd-notif-wrap">
+          <button type="button" class="hd-notif-btn" id="hdNotifToggle" title="Notifications">
+            <i class="bi bi-bell-fill"></i>
+            {% if mes_notifications_nb_non_lues %}
+              <span class="hd-notif-badge">{{ mes_notifications_nb_non_lues }}</span>
+            {% endif %}
+          </button>
+          <div class="hd-notif-menu" id="hdNotifMenu">
+            <div class="hd-notif-menu-head">
+              <span>Notifications</span>
+              {% if mes_notifications_nb_non_lues %}<span class="text-muted">{{ mes_notifications_nb_non_lues }} non lue{{ mes_notifications_nb_non_lues|pluralize }}</span>{% endif %}
+            </div>
+            {% for notif in mes_notifications_non_lues %}
+              <a href="{% url 'tickets:ouvrir_notification' notif.pk %}" class="hd-notif-item">
+                {{ notif.message }}
+                <small>{{ notif.date_creation|timesince }}</small>
+              </a>
+            {% empty %}
+              <div class="hd-notif-empty">Aucune nouvelle notification.</div>
+            {% endfor %}
+            <div class="hd-notif-foot"><a href="{% url 'tickets:liste_notifications' %}">Voir tout l'historique</a></div>
+          </div>
+        </div>
+        <div class="hd-user">
+          <div class="hd-avatar">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</div>
+          <div>
+            <div class="hd-user-name">{{ user.get_full_name|default:user.username }}</div>
+            <div class="hd-user-role">{{ user.get_role_display }}</div>
+          </div>
+        </div>
+        <form method="post" action="{% url 'accounts:deconnexion' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-box-arrow-right"></i> Déconnexion</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="hd-content">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+// Cloche de notifications : ouverture/fermeture du menu déroulant
+const hdNotifToggle = document.getElementById('hdNotifToggle');
+const hdNotifMenu = document.getElementById('hdNotifMenu');
+if (hdNotifToggle) {
+  hdNotifToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    hdNotifMenu.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (!hdNotifMenu.contains(e.target) && e.target !== hdNotifToggle) {
+      hdNotifMenu.classList.remove('open');
+    }
+  });
+}
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

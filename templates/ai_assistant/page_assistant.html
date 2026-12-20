@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Assistant IA{% endblock %}
+{% block content %}
+<h1 class="hd-page-title mb-1">Assistant IA — Décrivez votre problème</h1>
+<p class="hd-page-sub mb-4">Avant de créer un ticket, essayez notre assistant : il connaît déjà la solution à de nombreux problèmes courants.</p>
+
+<div class="hd-form-card" style="max-width:640px;">
+  <form method="get" class="d-flex gap-2 mb-3">
+    <input type="text" name="q" value="{{ requete }}" class="form-control" placeholder="Ex : écran qui ne s'allume pas" autofocus>
+    <button type="submit" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;white-space:nowrap;">
+      <i class="bi bi-search"></i> Rechercher
+    </button>
+  </form>
+
+  {% if not requete and sujets %}
+  <div class="mb-3">
+    <p class="hd-ticket-meta mb-2">Exemples de sujets déjà documentés :</p>
+    <div class="d-flex flex-wrap gap-2">
+      {% for sujet in sujets %}
+      <a href="?q={{ sujet|urlencode }}" class="hd-pill pill-moyenne" style="text-decoration:none;">{{ sujet }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if requete %}
+    {% if reponse %}
+    <div class="hd-panel" style="background:var(--hd-blue-light);border-color:var(--hd-blue-light);">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <i class="bi bi-robot" style="color:var(--hd-moyenne);"></i>
+        <strong style="font-size:.87rem;color:var(--hd-moyenne);">Solution suggérée</strong>
+      </div>
+      <p class="mb-0" style="font-size:.88rem;">{{ reponse }}</p>
+    </div>
+    <p class="text-muted mt-3 mb-0" style="font-size:.85rem;">
+      Aucune de ces solutions ne convient ?
+      <a href="{% url 'tickets:creer_ticket' %}">Créer un ticket</a>
+    </p>
+    {% else %}
+    <div class="text-center py-4">
+      <i class="bi bi-question-circle" style="font-size:2rem;color:var(--hd-muted);"></i>
+      <p class="text-muted mt-2 mb-1" style="font-size:.87rem;">
+        Je n'ai pas de réponse automatique pour « {{ requete }} ».
+      </p>
+      {% if sujets %}
+      <p class="text-muted mb-3" style="font-size:.8rem;">
+        Essayez plutôt : {% for sujet in sujets %}<a href="?q={{ sujet|urlencode }}">{{ sujet }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+      </p>
+      {% endif %}
+      <a href="{% url 'tickets:creer_ticket' %}" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);">
+        Créer un ticket
+      </a>
+    </div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

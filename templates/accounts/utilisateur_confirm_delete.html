@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Supprimer un utilisateur{% endblock %}
+{% block content %}
+<div class="hd-form-card">
+  <h1 class="hd-page-title mb-3" style="font-size:1.2rem;">Supprimer l'utilisateur « {{ utilisateur.username }} » ?</h1>
+  <p class="text-muted" style="font-size:.88rem;">Cette action est irréversible. Les tickets déjà créés par cet utilisateur seront conservés.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn" style="background:var(--hd-critique);color:#fff;font-weight:600;">
+      <i class="bi bi-trash"></i> Confirmer la suppression
+    </button>
+    <a href="{% url 'accounts:liste_utilisateurs' %}" class="btn btn-outline-secondary">Annuler</a>
+  </form>
+</div>
+{% endblock %}

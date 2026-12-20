@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Help Desk Ficosa</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="{% static 'css/style.css' %}" rel="stylesheet">
+<style>
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:radial-gradient(circle at 50% 0%,#1B1E27 0%,#111318 60%);}
+.hd-login-card{background:#fff;border:1px solid var(--hd-border);border-radius:16px;padding:38px 34px;width:100%;max-width:400px;box-shadow:0 30px 60px -25px rgba(0,0,0,.5);}
+.hd-login-logo{width:64px;height:64px;border-radius:16px;margin:0 auto 16px;overflow:hidden;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);}
+.hd-login-logo img{width:100%;height:100%;display:block;}
+.hd-login-brandline{height:4px;width:56px;background:var(--hd-jaune);border-radius:4px;margin:0 auto 18px;}
+.hd-login-btn{background:var(--hd-jaune);color:var(--hd-noir);font-weight:700;border:none;transition:background .15s;}
+.hd-login-btn:hover{background:var(--hd-jaune-vif);color:var(--hd-noir);}
+</style>
+</head>
+<body>
+<div class="hd-login-card">
+  <div class="hd-login-logo"><img src="{% static 'img/ficosa-logo.svg' %}" alt="Ficosa International"></div>
+  <div class="hd-login-brandline"></div>
+  <h1 class="text-center h4 fw-bold mb-1">Help Desk</h1>
+  <p class="text-center text-muted mb-4" style="font-size:.85rem;">Ficosa International — Support IT</p>
+
+  {% if form.errors %}
+    <div class="alert alert-danger py-2" style="font-size:.85rem;">
+      Identifiant ou mot de passe incorrect.
+    </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label" style="font-size:.85rem;font-weight:600;">Identifiant</label>
+      <input type="text" name="username" class="form-control" required autofocus>
+    </div>
+    <div class="mb-4">
+      <label class="form-label" style="font-size:.85rem;font-weight:600;">Mot de passe</label>
+      <input type="password" name="password" class="form-control" required>
+    </div>
+    <button type="submit" class="btn hd-login-btn w-100">
+      Se connecter
+    </button>
+  </form>
+</div>
+</body>
+</html>

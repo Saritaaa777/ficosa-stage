@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="hd-page-title mb-1">Tableau de bord</h1>
+    <p class="hd-page-sub mb-0">Vue d'ensemble des incidents IT — Ficosa International</p>
+  </div>
+  <a href="{% url 'tickets:creer_ticket' %}" class="btn d-flex align-items-center gap-2" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;border-radius:9px;padding:9px 16px;">
+    <i class="bi bi-plus-lg"></i> Nouveau ticket
+  </a>
+</div>
+
+<!-- CARTES KPI (visibles pour tous : admin + technicien) -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl">
+    <div class="hd-stat" style="--stat-color:#111318;">
+      <div class="hd-stat-top"><span class="hd-stat-label">Total tickets</span><div class="hd-stat-icon"><i class="bi bi-ticket-perforated"></i></div></div>
+      <div class="hd-stat-value">{{ total }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="hd-stat" style="--stat-color:#F5B301;">
+      <div class="hd-stat-top"><span class="hd-stat-label">Nouveaux</span><div class="hd-stat-icon"><i class="bi bi-envelope-open"></i></div></div>
+      <div class="hd-stat-value">{{ nouveaux }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="hd-stat" style="--stat-color:#7c3aed;">
+      <div class="hd-stat-top"><span class="hd-stat-label">En cours</span><div class="hd-stat-icon"><i class="bi bi-arrow-repeat"></i></div></div>
+      <div class="hd-stat-value">{{ en_cours }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="hd-stat" style="--stat-color:#10b981;">
+      <div class="hd-stat-top"><span class="hd-stat-label">Résolus</span><div class="hd-stat-icon"><i class="bi bi-check-circle"></i></div></div>
+      <div class="hd-stat-value">{{ resolus }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="hd-stat" style="--stat-color:#dc2626;">
+      <div class="hd-stat-top"><span class="hd-stat-label">Critiques</span><div class="hd-stat-icon"><i class="bi bi-exclamation-triangle"></i></div></div>
+      <div class="hd-stat-value">{{ critiques }}</div>
+    </div>
+  </div>
+</div>
+
+{% if user.est_admin %}
+<!-- GRAPHIQUES — réservés à l'administrateur (le technicien a déjà tout
+     ça, en plus détaillé, dans la page Statistiques de son menu) -->
+<div class="row g-3 mb-3">
+  <div class="col-lg-8">
+    <div class="hd-panel">
+      <div class="hd-panel-head">
+        <div>
+          <p class="hd-panel-title mb-0">Tendance des tickets</p>
+          <p class="hd-panel-sub">Volume quotidien — 14 derniers jours</p>
+        </div>
+      </div>
+      <canvas id="tendanceChart" height="90"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="hd-panel">
+      <div class="hd-panel-head">
+        <div>
+          <p class="hd-panel-title mb-0">Par priorité</p>
+          <p class="hd-panel-sub">Répartition actuelle</p>
+        </div>
+      </div>
+      <canvas id="prioriteChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6">
+    <div class="hd-panel">
+      <div class="hd-panel-head">
+        <div>
+          <p class="hd-panel-title mb-0">Par catégorie</p>
+          <p class="hd-panel-sub">Réseau, matériel, logiciel...</p>
+        </div>
+      </div>
+      <canvas id="categorieChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="hd-panel">
+      <div class="hd-panel-head">
+        <div>
+          <p class="hd-panel-title mb-0">Charge par technicien</p>
+          <p class="hd-panel-sub">Tickets assignés</p>
+        </div>
+      </div>
+      <canvas id="technicienChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- DERNIERS TICKETS (pleine largeur, visible pour tous) -->
+<div class="hd-panel">
+  <div class="hd-panel-head">
+    <div>
+      <p class="hd-panel-title mb-0">Derniers tickets</p>
+      <p class="hd-panel-sub">Signalements les plus récents</p>
+    </div>
+    <a href="{% url 'tickets:liste_technicien' %}" style="font-size:.83rem;font-weight:600;color:var(--hd-text);text-decoration:none;">
+      Voir tout <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+  <div class="table-responsive">
+  <table class="hd-table">
+    <thead>
+      <tr><th>Ticket</th><th>Catégorie</th><th>Priorité</th><th>Statut</th><th>Assigné à</th></tr>
+    </thead>
+    <tbody>
+      {% for ticket in derniers_tickets %}
+      <tr>
+        <td>
+          <a href="{% url 'tickets:detail_ticket' ticket.pk %}" class="hd-ticket-id">#{{ ticket.numero }}</a>
+          <div class="hd-ticket-title">{{ ticket.titre|truncatechars:40 }}</div>
+        </td>
+        <td class="hd-ticket-meta">{{ ticket.categorie.nom }}</td>
+        <td><span class="hd-pill pill-{{ ticket.priorite }}">{{ ticket.get_priorite_display }}</span></td>
+        <td><span class="hd-pill pill-{{ ticket.statut }}">{{ ticket.get_statut_display }}</span></td>
+        <td class="hd-ticket-meta">{{ ticket.assigne_a.get_full_name|default:"Non assigné" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-center text-muted py-4">Aucun ticket pour l'instant.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+{% if user.est_admin %}
+{{ evolution_labels|json_script:"data-evolution-labels" }}
+{{ evolution_data|json_script:"data-evolution-data" }}
+{{ priorite_labels|json_script:"data-priorite-labels" }}
+{{ priorite_data|json_script:"data-priorite-data" }}
+{{ categorie_labels|json_script:"data-categorie-labels" }}
+{{ categorie_data|json_script:"data-categorie-data" }}
+{{ technicien_labels|json_script:"data-technicien-labels" }}
+{{ technicien_data|json_script:"data-technicien-data" }}
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if user.est_admin %}
+<script src="{% static 'js/vendor/chart.umd.js' %}"></script>
+<script>
+if (typeof Chart === 'undefined') {
+  console.error("Chart.js n'a pas pu être chargé depuis /static/js/vendor/chart.umd.js — vérifiez que STATICFILES_DIRS pointe bien vers le dossier static/.");
+} else {
+  Chart.defaults.font.family = "Inter";
+  Chart.defaults.color = '#6b7280';
+  const lire = (id) => JSON.parse(document.getElementById(id).textContent);
+
+  new Chart(document.getElementById('tendanceChart'), {
+    type: 'line',
+    data: {
+      labels: lire('data-evolution-labels'),
+      datasets: [{
+        label: 'Tickets créés',
+        data: lire('data-evolution-data'),
+        borderColor: '#F5B301',
+        backgroundColor: 'rgba(245,179,1,.15)',
+        tension: .4, fill: true, pointRadius: 3,
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, grid: { color: '#eeece5' } }, x: { grid: { display: false } } }
+    }
+  });
+
+  new Chart(document.getElementById('prioriteChart'), {
+    type: 'doughnut',
+    data: { labels: lire('data-priorite-labels'), datasets: [{ data: lire('data-priorite-data'), backgroundColor: ['#10b981','#F5B301','#f59e0b','#dc2626'], borderWidth: 0 }] },
+    options: { cutout: '68%', plugins: { legend: { position: 'bottom', labels:{usePointStyle:true, boxWidth:8} } } }
+  });
+
+  new Chart(document.getElementById('categorieChart'), {
+    type: 'bar',
+    data: { labels: lire('data-categorie-labels'), datasets: [{ data: lire('data-categorie-data'), backgroundColor: '#111318', borderRadius: 6, maxBarThickness: 26 }] },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { color: '#eeece5' } }, y: { grid: { display: false } } } }
+  });
+
+  new Chart(document.getElementById('technicienChart'), {
+    type: 'bar',
+    data: { labels: lire('data-technicien-labels'), datasets: [{ data: lire('data-technicien-data'), backgroundColor: '#F5B301', borderRadius: 6, maxBarThickness: 30 }] },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#eeece5' } }, x: { grid: { display: false } } } }
+  });
+}
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Catégories{% endblock %}
+{% block content %}
+<div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="hd-page-title">Catégories</h1>
+    <p class="hd-page-sub">Les catégories proposées aux employés lors de la création d'un ticket</p>
+  </div>
+  <a href="{% url 'tickets:creer_categorie' %}" class="btn" style="background:var(--hd-jaune);color:var(--hd-noir);font-weight:600;">
+    <i class="bi bi-plus-lg"></i> Nouvelle catégorie
+  </a>
+</div>
+
+<div class="hd-panel">
+  <div class="table-responsive">
+  <table class="hd-table">
+    <thead><tr><th>Icône</th><th>Nom</th><th>Description</th><th>Nb. tickets</th><th></th></tr></thead>
+    <tbody>
+      {% for cat in categories %}
+      <tr>
+        <td><i class="bi {{ cat.icone }}" style="font-size:1.1rem;color:var(--hd-moyenne);"></i></td>
+        <td class="hd-ticket-title">{{ cat.nom }}</td>
+        <td class="hd-ticket-meta">{{ cat.description|default:"—"|truncatechars:60 }}</td>
+        <td>{{ cat.tickets.count }}</td>
+        <td class="text-end">
+          <a href="{% url 'tickets:modifier_categorie' cat.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <a href="{% url 'tickets:supprimer_categorie' cat.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-center text-muted py-4">Aucune catégorie pour l'instant.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,3171 @@
+[
+  {
+    "model": "accounts.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$a2BNbBCzOHSs$XAiEmejUz6Fsu+TYymZVWtv3KH7ABqeLlCr4DqO4OVk=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "Amine",
+      "last_name": "Alaoui",
+      "email": "admin@ficosa.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-01T08:00:00Z",
+      "role": "admin",
+      "service": "Direction IT",
+      "telephone": "0600000001",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$WXYLWlXwRd67$aHxuMgeXikE2sMs6+OHeWzL9fgdl3/a33klF6pmxIso=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "technicien",
+      "first_name": "Youssef",
+      "last_name": "Kabbaj",
+      "email": "technicien@ficosa.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-01T08:00:00Z",
+      "role": "technicien",
+      "service": "Support IT",
+      "telephone": "0600000002",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$WijsSuUrVTIu$LoXUxY3rqN5JGaIjkXMW/j7JZfa5Tc3yY9AYUAjndtI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "employe",
+      "first_name": "Sara",
+      "last_name": "Idrissi",
+      "email": "employe@ficosa.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-01T08:00:00Z",
+      "role": "utilisateur",
+      "service": "Production",
+      "telephone": "0600000003",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "tickets.categorie",
+    "pk": 1,
+    "fields": {
+      "nom": "Réseau",
+      "description": "VPN, Wi-Fi, connectivité",
+      "icone": "bi-wifi-off"
+    }
+  },
+  {
+    "model": "tickets.categorie",
+    "pk": 2,
+    "fields": {
+      "nom": "Matériel",
+      "description": "Ordinateurs, imprimantes, périphériques",
+      "icone": "bi-pc-display"
+    }
+  },
+  {
+    "model": "tickets.categorie",
+    "pk": 3,
+    "fields": {
+      "nom": "Logiciel",
+      "description": "Installation, mise à jour, licences",
+      "icone": "bi-window"
+    }
+  },
+  {
+    "model": "tickets.categorie",
+    "pk": 4,
+    "fields": {
+      "nom": "Compte",
+      "description": "Mot de passe, accès, permissions",
+      "icone": "bi-person-lock"
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 1,
+    "fields": {
+      "question": "Mot de passe oublié",
+      "mots_cles": "mot de passe, password, connexion, login",
+      "solution": "Pour réinitialiser votre mot de passe : rendez-vous sur le portail Ficosa > Mon compte > Mot de passe oublié. Si le problème persiste, un technicien prendra le relais.",
+      "categorie": 4,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 2,
+    "fields": {
+      "question": "Imprimante hors ligne",
+      "mots_cles": "imprimante, impression, imprimer",
+      "solution": "Vérifiez que l'imprimante est allumée et connectée au réseau. Essayez de la retirer puis de la réinstaller depuis Paramètres > Imprimantes. Si le souci persiste, un technicien interviendra.",
+      "categorie": 2,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 3,
+    "fields": {
+      "question": "Problème de VPN ou réseau",
+      "mots_cles": "vpn, wifi, wi-fi, réseau, internet",
+      "solution": "Vérifiez votre connexion internet et redémarrez votre client VPN. Si l'accès reste bloqué, cela peut venir d'un droit réseau : un technicien va vérifier votre profil d'accès.",
+      "categorie": 1,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 4,
+    "fields": {
+      "question": "Écran qui ne s'allume pas",
+      "mots_cles": "ecran, écran, allume, affichage",
+      "solution": "Vérifiez que le câble d'alimentation et le câble vidéo (HDMI/DisplayPort) sont bien connectés des deux côtés. Essayez un autre câble si disponible.",
+      "categorie": 2,
+      "actif": true
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 1,
+    "fields": {
+      "titre": "Impossible de me connecter au VPN",
+      "description": "Signalé par un employé du service Production. Impossible de me connecter au VPN.",
+      "categorie": 1,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-29T10:54:00Z",
+      "date_maj": "2026-07-02T08:54:00Z",
+      "date_resolution": "2026-07-02T08:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 2,
+    "fields": {
+      "titre": "Impossible de me connecter au VPN",
+      "description": "Signalé par un employé du service Maintenance. Impossible de me connecter au VPN.",
+      "categorie": 1,
+      "priorite": "faible",
+      "statut": "analyse_ia",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-31T09:25:00Z",
+      "date_maj": "2026-05-31T09:25:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 3,
+    "fields": {
+      "titre": "Compte bloqué après plusieurs tentatives",
+      "description": "Signalé par un employé du service Ingénierie. Compte bloqué après plusieurs tentatives.",
+      "categorie": 4,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-14T09:12:00Z",
+      "date_maj": "2026-05-18T03:12:00Z",
+      "date_resolution": "2026-05-18T03:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 4,
+    "fields": {
+      "titre": "Souris ne fonctionne pas",
+      "description": "Signalé par un employé du service Qualité. Souris ne fonctionne pas.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-02T21:54:00Z",
+      "date_maj": "2026-07-04T18:54:00Z",
+      "date_resolution": "2026-07-04T18:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 5,
+    "fields": {
+      "titre": "Coupure réseau dans le bâtiment B",
+      "description": "Signalé par un employé du service Qualité. Coupure réseau dans le bâtiment B.",
+      "categorie": 1,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-14T07:25:00Z",
+      "date_maj": "2026-06-17T16:25:00Z",
+      "date_resolution": "2026-06-17T16:25:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 6,
+    "fields": {
+      "titre": "Application métier qui plante",
+      "description": "Signalé par un employé du service Comptabilité. Application métier qui plante.",
+      "categorie": 3,
+      "priorite": "faible",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-27T02:11:00Z",
+      "date_maj": "2026-05-27T08:11:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 7,
+    "fields": {
+      "titre": "Disque dur plein",
+      "description": "Signalé par un employé du service Logistique. Disque dur plein.",
+      "categorie": 2,
+      "priorite": "faible",
+      "statut": "analyse_ia",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-28T22:50:00Z",
+      "date_maj": "2026-05-28T22:50:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 8,
+    "fields": {
+      "titre": "Antivirus bloque un fichier",
+      "description": "Signalé par un employé du service Logistique. Antivirus bloque un fichier.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-30T13:50:00Z",
+      "date_maj": "2026-05-31T21:50:00Z",
+      "date_resolution": "2026-05-31T21:50:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 9,
+    "fields": {
+      "titre": "Antivirus bloque un fichier",
+      "description": "Signalé par un employé du service Ingénierie. Antivirus bloque un fichier.",
+      "categorie": 3,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-18T08:46:00Z",
+      "date_maj": "2026-06-20T01:46:00Z",
+      "date_resolution": "2026-06-20T01:46:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 10,
+    "fields": {
+      "titre": "Clavier avec touches bloquées",
+      "description": "Signalé par un employé du service Ingénierie. Clavier avec touches bloquées.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-27T18:35:00Z",
+      "date_maj": "2026-05-31T05:35:00Z",
+      "date_resolution": "2026-05-31T05:35:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 11,
+    "fields": {
+      "titre": "Souris ne fonctionne pas",
+      "description": "Signalé par un employé du service Achats. Souris ne fonctionne pas.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-21T15:33:00Z",
+      "date_maj": "2026-05-23T19:33:00Z",
+      "date_resolution": "2026-05-23T19:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 12,
+    "fields": {
+      "titre": "Clavier avec touches bloquées",
+      "description": "Signalé par un employé du service Ingénierie. Clavier avec touches bloquées.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-14T06:51:00Z",
+      "date_maj": "2026-05-17T22:51:00Z",
+      "date_resolution": "2026-05-17T22:51:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 13,
+    "fields": {
+      "titre": "Impossible de changer mon mot de passe",
+      "description": "Signalé par un employé du service Maintenance. Impossible de changer mon mot de passe.",
+      "categorie": 4,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-21T16:05:00Z",
+      "date_maj": "2026-06-25T08:05:00Z",
+      "date_resolution": "2026-06-25T08:05:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 14,
+    "fields": {
+      "titre": "Antivirus bloque un fichier",
+      "description": "Signalé par un employé du service Achats. Antivirus bloque un fichier.",
+      "categorie": 3,
+      "priorite": "faible",
+      "statut": "en_attente",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-06-27T20:00:00Z",
+      "date_maj": "2026-06-29T19:00:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 15,
+    "fields": {
+      "titre": "Clavier avec touches bloquées",
+      "description": "Signalé par un employé du service Achats. Clavier avec touches bloquées.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-18T13:28:00Z",
+      "date_maj": "2026-06-19T09:28:00Z",
+      "date_resolution": "2026-06-19T09:28:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 16,
+    "fields": {
+      "titre": "Latence réseau anormale",
+      "description": "Signalé par un employé du service Production. Latence réseau anormale.",
+      "categorie": 1,
+      "priorite": "faible",
+      "statut": "en_attente",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-15T00:45:00Z",
+      "date_maj": "2026-06-16T13:45:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 17,
+    "fields": {
+      "titre": "Coupure réseau dans le bâtiment B",
+      "description": "Signalé par un employé du service Ingénierie. Coupure réseau dans le bâtiment B.",
+      "categorie": 1,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-20T16:11:00Z",
+      "date_maj": "2026-05-24T05:11:00Z",
+      "date_resolution": "2026-05-24T05:11:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 18,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Maintenance. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-24T16:12:00Z",
+      "date_maj": "2026-06-25T18:12:00Z",
+      "date_resolution": "2026-06-25T18:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 19,
+    "fields": {
+      "titre": "Licence logicielle expirée",
+      "description": "Signalé par un employé du service Qualité. Licence logicielle expirée.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-23T02:56:00Z",
+      "date_maj": "2026-06-26T06:56:00Z",
+      "date_resolution": "2026-06-26T06:56:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 20,
+    "fields": {
+      "titre": "Écran qui clignote",
+      "description": "Signalé par un employé du service Production. Écran qui clignote.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "nouveau",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-06-24T07:03:00Z",
+      "date_maj": "2026-06-24T07:03:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 21,
+    "fields": {
+      "titre": "Logiciel de comptabilité lent",
+      "description": "Signalé par un employé du service Qualité. Logiciel de comptabilité lent.",
+      "categorie": 3,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-07T03:26:00Z",
+      "date_maj": "2026-06-10T05:26:00Z",
+      "date_resolution": "2026-06-10T05:26:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 22,
+    "fields": {
+      "titre": "Impossible de changer mon mot de passe",
+      "description": "Signalé par un employé du service Production. Impossible de changer mon mot de passe.",
+      "categorie": 4,
+      "priorite": "faible",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-10T22:33:00Z",
+      "date_maj": "2026-06-12T21:33:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 23,
+    "fields": {
+      "titre": "Impossible de me connecter au VPN",
+      "description": "Signalé par un employé du service Ingénierie. Impossible de me connecter au VPN.",
+      "categorie": 1,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-14T06:45:00Z",
+      "date_maj": "2026-05-17T03:45:00Z",
+      "date_resolution": "2026-05-17T03:45:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 24,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Production. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-03T19:09:00Z",
+      "date_maj": "2026-07-06T18:09:00Z",
+      "date_resolution": "2026-07-06T18:09:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 25,
+    "fields": {
+      "titre": "Impossible de me connecter au VPN",
+      "description": "Signalé par un employé du service Production. Impossible de me connecter au VPN.",
+      "categorie": 1,
+      "priorite": "haute",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-27T20:29:00Z",
+      "date_maj": "2026-06-30T00:29:00Z",
+      "date_resolution": "2026-06-30T00:29:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 26,
+    "fields": {
+      "titre": "Pas d'accès au serveur de fichiers",
+      "description": "Signalé par un employé du service Comptabilité. Pas d'accès au serveur de fichiers.",
+      "categorie": 1,
+      "priorite": "haute",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-09T00:33:00Z",
+      "date_maj": "2026-06-10T23:33:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 27,
+    "fields": {
+      "titre": "Compte bloqué après plusieurs tentatives",
+      "description": "Signalé par un employé du service Achats. Compte bloqué après plusieurs tentatives.",
+      "categorie": 4,
+      "priorite": "faible",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-04T15:13:00Z",
+      "date_maj": "2026-07-06T15:13:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 28,
+    "fields": {
+      "titre": "Impossible de me connecter au VPN",
+      "description": "Signalé par un employé du service Production. Impossible de me connecter au VPN.",
+      "categorie": 1,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-14T17:50:00Z",
+      "date_maj": "2026-05-17T11:50:00Z",
+      "date_resolution": "2026-05-17T11:50:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 29,
+    "fields": {
+      "titre": "Latence réseau anormale",
+      "description": "Signalé par un employé du service Qualité. Latence réseau anormale.",
+      "categorie": 1,
+      "priorite": "haute",
+      "statut": "nouveau",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-06-13T06:04:00Z",
+      "date_maj": "2026-06-13T06:04:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 30,
+    "fields": {
+      "titre": "Clavier avec touches bloquées",
+      "description": "Signalé par un employé du service Achats. Clavier avec touches bloquées.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-11T12:23:00Z",
+      "date_maj": "2026-06-13T05:23:00Z",
+      "date_resolution": "2026-06-13T05:23:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 31,
+    "fields": {
+      "titre": "Erreur au lancement d'Excel",
+      "description": "Signalé par un employé du service Production. Erreur au lancement d'Excel.",
+      "categorie": 3,
+      "priorite": "faible",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-28T00:31:00Z",
+      "date_maj": "2026-05-28T05:31:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 32,
+    "fields": {
+      "titre": "Compte désactivé par erreur",
+      "description": "Signalé par un employé du service Achats. Compte désactivé par erreur.",
+      "categorie": 4,
+      "priorite": "critique",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-03T16:47:00Z",
+      "date_maj": "2026-07-04T09:47:00Z",
+      "date_resolution": "2026-07-04T09:47:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 33,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Qualité. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "en_attente",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-03T11:41:00Z",
+      "date_maj": "2026-06-05T05:41:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 34,
+    "fields": {
+      "titre": "Coupure réseau dans le bâtiment B",
+      "description": "Signalé par un employé du service Production. Coupure réseau dans le bâtiment B.",
+      "categorie": 1,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-27T06:04:00Z",
+      "date_maj": "2026-05-27T21:04:00Z",
+      "date_resolution": "2026-05-27T21:04:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 35,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Qualité. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "faible",
+      "statut": "en_attente",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-17T03:17:00Z",
+      "date_maj": "2026-06-17T20:17:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 36,
+    "fields": {
+      "titre": "Accès refusé au dossier partagé",
+      "description": "Signalé par un employé du service Production. Accès refusé au dossier partagé.",
+      "categorie": 4,
+      "priorite": "haute",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-02T13:33:00Z",
+      "date_maj": "2026-07-02T19:33:00Z",
+      "date_resolution": "2026-07-02T19:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 37,
+    "fields": {
+      "titre": "Casque audio ne fonctionne plus",
+      "description": "Signalé par un employé du service Production. Casque audio ne fonctionne plus.",
+      "categorie": 2,
+      "priorite": "faible",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-09T16:15:00Z",
+      "date_maj": "2026-06-09T18:15:00Z",
+      "date_resolution": "2026-06-09T18:15:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 38,
+    "fields": {
+      "titre": "Clavier avec touches bloquées",
+      "description": "Signalé par un employé du service Logistique. Clavier avec touches bloquées.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "nouveau",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-06-03T05:33:00Z",
+      "date_maj": "2026-06-03T05:33:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 39,
+    "fields": {
+      "titre": "Perte de connexion réseau intermittente",
+      "description": "Signalé par un employé du service Logistique. Perte de connexion réseau intermittente.",
+      "categorie": 1,
+      "priorite": "critique",
+      "statut": "en_attente",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-14T08:03:00Z",
+      "date_maj": "2026-05-16T04:03:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 40,
+    "fields": {
+      "titre": "Perte de connexion réseau intermittente",
+      "description": "Signalé par un employé du service Comptabilité. Perte de connexion réseau intermittente.",
+      "categorie": 1,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-11T14:13:00Z",
+      "date_maj": "2026-06-12T21:13:00Z",
+      "date_resolution": "2026-06-12T21:13:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 41,
+    "fields": {
+      "titre": "Ordinateur qui redémarre seul",
+      "description": "Signalé par un employé du service Maintenance. Ordinateur qui redémarre seul.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "nouveau",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-06-16T20:09:00Z",
+      "date_maj": "2026-06-16T20:09:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 42,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Comptabilité. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-14T08:06:00Z",
+      "date_maj": "2026-06-14T21:06:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 43,
+    "fields": {
+      "titre": "Accès refusé au dossier partagé",
+      "description": "Signalé par un employé du service Achats. Accès refusé au dossier partagé.",
+      "categorie": 4,
+      "priorite": "haute",
+      "statut": "en_attente",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-24T02:59:00Z",
+      "date_maj": "2026-06-25T04:59:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 44,
+    "fields": {
+      "titre": "Logiciel de comptabilité lent",
+      "description": "Signalé par un employé du service Achats. Logiciel de comptabilité lent.",
+      "categorie": 3,
+      "priorite": "faible",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-27T17:35:00Z",
+      "date_maj": "2026-05-30T14:35:00Z",
+      "date_resolution": "2026-05-30T14:35:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 45,
+    "fields": {
+      "titre": "Perte de connexion réseau intermittente",
+      "description": "Signalé par un employé du service Maintenance. Perte de connexion réseau intermittente.",
+      "categorie": 1,
+      "priorite": "critique",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-22T08:54:00Z",
+      "date_maj": "2026-06-23T07:54:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 46,
+    "fields": {
+      "titre": "Licence logicielle expirée",
+      "description": "Signalé par un employé du service Ingénierie. Licence logicielle expirée.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-13T15:48:00Z",
+      "date_maj": "2026-06-17T10:48:00Z",
+      "date_resolution": "2026-06-17T10:48:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 47,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Maintenance. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "critique",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-10T23:21:00Z",
+      "date_maj": "2026-05-11T15:21:00Z",
+      "date_resolution": "2026-05-11T15:21:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 48,
+    "fields": {
+      "titre": "Antivirus bloque un fichier",
+      "description": "Signalé par un employé du service Ingénierie. Antivirus bloque un fichier.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-19T16:52:00Z",
+      "date_maj": "2026-06-23T06:52:00Z",
+      "date_resolution": "2026-06-23T06:52:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 49,
+    "fields": {
+      "titre": "Clavier avec touches bloquées",
+      "description": "Signalé par un employé du service Comptabilité. Clavier avec touches bloquées.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-16T09:41:00Z",
+      "date_maj": "2026-05-18T17:41:00Z",
+      "date_resolution": "2026-05-18T17:41:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 50,
+    "fields": {
+      "titre": "Licence logicielle expirée",
+      "description": "Signalé par un employé du service Logistique. Licence logicielle expirée.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-05T18:10:00Z",
+      "date_maj": "2026-06-09T17:10:00Z",
+      "date_resolution": "2026-06-09T17:10:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 51,
+    "fields": {
+      "titre": "Application métier qui plante",
+      "description": "Signalé par un employé du service Logistique. Application métier qui plante.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-03T02:17:00Z",
+      "date_maj": "2026-07-04T04:17:00Z",
+      "date_resolution": "2026-07-04T04:17:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 52,
+    "fields": {
+      "titre": "Ordinateur qui redémarre seul",
+      "description": "Signalé par un employé du service Maintenance. Ordinateur qui redémarre seul.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-08T20:04:00Z",
+      "date_maj": "2026-06-09T21:04:00Z",
+      "date_resolution": "2026-06-09T21:04:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 53,
+    "fields": {
+      "titre": "Impossible de changer mon mot de passe",
+      "description": "Signalé par un employé du service Comptabilité. Impossible de changer mon mot de passe.",
+      "categorie": 4,
+      "priorite": "moyenne",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-08T06:11:00Z",
+      "date_maj": "2026-07-08T18:11:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 54,
+    "fields": {
+      "titre": "Mot de passe oublié",
+      "description": "Signalé par un employé du service Qualité. Mot de passe oublié.",
+      "categorie": 4,
+      "priorite": "critique",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-30T19:52:00Z",
+      "date_maj": "2026-07-04T09:52:00Z",
+      "date_resolution": "2026-07-04T09:52:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 55,
+    "fields": {
+      "titre": "Licence logicielle expirée",
+      "description": "Signalé par un employé du service Logistique. Licence logicielle expirée.",
+      "categorie": 3,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-05T20:07:00Z",
+      "date_maj": "2026-06-08T06:07:00Z",
+      "date_resolution": "2026-06-08T06:07:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 56,
+    "fields": {
+      "titre": "Impossible de changer mon mot de passe",
+      "description": "Signalé par un employé du service Maintenance. Impossible de changer mon mot de passe.",
+      "categorie": 4,
+      "priorite": "faible",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-29T01:11:00Z",
+      "date_maj": "2026-05-30T09:11:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 57,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Production. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-23T01:39:00Z",
+      "date_maj": "2026-06-25T23:39:00Z",
+      "date_resolution": "2026-06-25T23:39:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 58,
+    "fields": {
+      "titre": "Ordinateur qui redémarre seul",
+      "description": "Signalé par un employé du service Ingénierie. Ordinateur qui redémarre seul.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-03T20:34:00Z",
+      "date_maj": "2026-07-06T08:34:00Z",
+      "date_resolution": "2026-07-06T08:34:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 59,
+    "fields": {
+      "titre": "Impossible de changer mon mot de passe",
+      "description": "Signalé par un employé du service Ingénierie. Impossible de changer mon mot de passe.",
+      "categorie": 4,
+      "priorite": "moyenne",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-25T09:06:00Z",
+      "date_maj": "2026-05-28T11:06:00Z",
+      "date_resolution": "2026-05-28T11:06:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 60,
+    "fields": {
+      "titre": "Mise à jour Windows bloquée",
+      "description": "Signalé par un employé du service Comptabilité. Mise à jour Windows bloquée.",
+      "categorie": 3,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-15T20:26:00Z",
+      "date_maj": "2026-05-18T18:26:00Z",
+      "date_resolution": "2026-05-18T18:26:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 61,
+    "fields": {
+      "titre": "Ordinateur qui redémarre seul",
+      "description": "Signalé par un employé du service Maintenance. Ordinateur qui redémarre seul.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-06T21:39:00Z",
+      "date_maj": "2026-07-07T23:39:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 62,
+    "fields": {
+      "titre": "Disque dur plein",
+      "description": "Signalé par un employé du service Qualité. Disque dur plein.",
+      "categorie": 2,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-29T16:59:00Z",
+      "date_maj": "2026-06-01T20:59:00Z",
+      "date_resolution": "2026-06-01T20:59:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 63,
+    "fields": {
+      "titre": "Coupure réseau dans le bâtiment B",
+      "description": "Signalé par un employé du service Ingénierie. Coupure réseau dans le bâtiment B.",
+      "categorie": 1,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-27T08:44:00Z",
+      "date_maj": "2026-06-28T12:44:00Z",
+      "date_resolution": "2026-06-28T12:44:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 64,
+    "fields": {
+      "titre": "Accès refusé au dossier partagé",
+      "description": "Signalé par un employé du service Production. Accès refusé au dossier partagé.",
+      "categorie": 4,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-22T07:30:00Z",
+      "date_maj": "2026-06-25T05:30:00Z",
+      "date_resolution": "2026-06-25T05:30:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 65,
+    "fields": {
+      "titre": "Erreur au lancement d'Excel",
+      "description": "Signalé par un employé du service Logistique. Erreur au lancement d'Excel.",
+      "categorie": 3,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-28T08:12:00Z",
+      "date_maj": "2026-05-29T16:12:00Z",
+      "date_resolution": "2026-05-29T16:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 66,
+    "fields": {
+      "titre": "Souris ne fonctionne pas",
+      "description": "Signalé par un employé du service Comptabilité. Souris ne fonctionne pas.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "analyse_ia",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-02T03:31:00Z",
+      "date_maj": "2026-06-02T03:31:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 67,
+    "fields": {
+      "titre": "Erreur au lancement d'Excel",
+      "description": "Signalé par un employé du service Production. Erreur au lancement d'Excel.",
+      "categorie": 3,
+      "priorite": "critique",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-24T06:11:00Z",
+      "date_maj": "2026-05-25T22:11:00Z",
+      "date_resolution": "2026-05-25T22:11:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 68,
+    "fields": {
+      "titre": "Application métier qui plante",
+      "description": "Signalé par un employé du service Comptabilité. Application métier qui plante.",
+      "categorie": 3,
+      "priorite": "critique",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-12T11:48:00Z",
+      "date_maj": "2026-06-16T04:48:00Z",
+      "date_resolution": "2026-06-16T04:48:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 69,
+    "fields": {
+      "titre": "Coupure réseau dans le bâtiment B",
+      "description": "Signalé par un employé du service Achats. Coupure réseau dans le bâtiment B.",
+      "categorie": 1,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-31T06:10:00Z",
+      "date_maj": "2026-05-31T12:10:00Z",
+      "date_resolution": "2026-05-31T12:10:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 70,
+    "fields": {
+      "titre": "Logiciel de comptabilité lent",
+      "description": "Signalé par un employé du service Achats. Logiciel de comptabilité lent.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-14T20:08:00Z",
+      "date_maj": "2026-05-17T04:08:00Z",
+      "date_resolution": "2026-05-17T04:08:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 71,
+    "fields": {
+      "titre": "Compte bloqué après plusieurs tentatives",
+      "description": "Signalé par un employé du service Comptabilité. Compte bloqué après plusieurs tentatives.",
+      "categorie": 4,
+      "priorite": "haute",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-28T01:21:00Z",
+      "date_maj": "2026-05-30T22:21:00Z",
+      "date_resolution": "2026-05-30T22:21:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 72,
+    "fields": {
+      "titre": "Compte désactivé par erreur",
+      "description": "Signalé par un employé du service Comptabilité. Compte désactivé par erreur.",
+      "categorie": 4,
+      "priorite": "haute",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-05-16T07:43:00Z",
+      "date_maj": "2026-05-16T23:43:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 73,
+    "fields": {
+      "titre": "Compte désactivé par erreur",
+      "description": "Signalé par un employé du service Logistique. Compte désactivé par erreur.",
+      "categorie": 4,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-06T18:06:00Z",
+      "date_maj": "2026-07-09T09:06:00Z",
+      "date_resolution": "2026-07-09T09:06:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 74,
+    "fields": {
+      "titre": "Mise à jour Windows bloquée",
+      "description": "Signalé par un employé du service Production. Mise à jour Windows bloquée.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-13T01:25:00Z",
+      "date_maj": "2026-05-13T14:25:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 75,
+    "fields": {
+      "titre": "Casque audio ne fonctionne plus",
+      "description": "Signalé par un employé du service Ingénierie. Casque audio ne fonctionne plus.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-22T11:30:00Z",
+      "date_maj": "2026-06-25T02:30:00Z",
+      "date_resolution": "2026-06-25T02:30:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 76,
+    "fields": {
+      "titre": "Perte de connexion réseau intermittente",
+      "description": "Signalé par un employé du service Qualité. Perte de connexion réseau intermittente.",
+      "categorie": 1,
+      "priorite": "moyenne",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-18T12:23:00Z",
+      "date_maj": "2026-06-20T00:23:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 77,
+    "fields": {
+      "titre": "Licence logicielle expirée",
+      "description": "Signalé par un employé du service Logistique. Licence logicielle expirée.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-15T11:31:00Z",
+      "date_maj": "2026-06-16T20:31:00Z",
+      "date_resolution": "2026-06-16T20:31:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 78,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Maintenance. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "analyse_ia",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-20T11:49:00Z",
+      "date_maj": "2026-05-20T11:49:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 79,
+    "fields": {
+      "titre": "Accès refusé au dossier partagé",
+      "description": "Signalé par un employé du service Achats. Accès refusé au dossier partagé.",
+      "categorie": 4,
+      "priorite": "critique",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-04T14:42:00Z",
+      "date_maj": "2026-06-05T15:42:00Z",
+      "date_resolution": "2026-06-05T15:42:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 80,
+    "fields": {
+      "titre": "Imprimante hors service",
+      "description": "Signalé par un employé du service Qualité. Imprimante hors service.",
+      "categorie": 2,
+      "priorite": "moyenne",
+      "statut": "nouveau",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-06-21T08:57:00Z",
+      "date_maj": "2026-06-21T08:57:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 81,
+    "fields": {
+      "titre": "Antivirus bloque un fichier",
+      "description": "Signalé par un employé du service Achats. Antivirus bloque un fichier.",
+      "categorie": 3,
+      "priorite": "moyenne",
+      "statut": "ferme",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-20T18:54:00Z",
+      "date_maj": "2026-05-23T20:54:00Z",
+      "date_resolution": "2026-05-23T20:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 82,
+    "fields": {
+      "titre": "Accès refusé au dossier partagé",
+      "description": "Signalé par un employé du service Ingénierie. Accès refusé au dossier partagé.",
+      "categorie": 4,
+      "priorite": "faible",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-05-13T18:53:00Z",
+      "date_maj": "2026-05-14T20:53:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 83,
+    "fields": {
+      "titre": "Latence réseau anormale",
+      "description": "Signalé par un employé du service Production. Latence réseau anormale.",
+      "categorie": 1,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-28T15:41:00Z",
+      "date_maj": "2026-06-29T23:41:00Z",
+      "date_resolution": "2026-06-29T23:41:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 84,
+    "fields": {
+      "titre": "Compte désactivé par erreur",
+      "description": "Signalé par un employé du service Achats. Compte désactivé par erreur.",
+      "categorie": 4,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-19T17:36:00Z",
+      "date_maj": "2026-05-22T02:36:00Z",
+      "date_resolution": "2026-05-22T02:36:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 85,
+    "fields": {
+      "titre": "Accès refusé au dossier partagé",
+      "description": "Signalé par un employé du service Achats. Accès refusé au dossier partagé.",
+      "categorie": 4,
+      "priorite": "faible",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-22T06:12:00Z",
+      "date_maj": "2026-05-23T10:12:00Z",
+      "date_resolution": "2026-05-23T10:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 86,
+    "fields": {
+      "titre": "Souris ne fonctionne pas",
+      "description": "Signalé par un employé du service Achats. Souris ne fonctionne pas.",
+      "categorie": 2,
+      "priorite": "faible",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-07T20:32:00Z",
+      "date_maj": "2026-07-09T03:32:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 87,
+    "fields": {
+      "titre": "Wi-Fi instable au 2e étage",
+      "description": "Signalé par un employé du service Comptabilité. Wi-Fi instable au 2e étage.",
+      "categorie": 1,
+      "priorite": "faible",
+      "statut": "en_attente",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-05-13T19:56:00Z",
+      "date_maj": "2026-05-14T12:56:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 88,
+    "fields": {
+      "titre": "Ordinateur qui redémarre seul",
+      "description": "Signalé par un employé du service Production. Ordinateur qui redémarre seul.",
+      "categorie": 2,
+      "priorite": "faible",
+      "statut": "analyse_ia",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-29T01:08:00Z",
+      "date_maj": "2026-06-29T01:08:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 89,
+    "fields": {
+      "titre": "Disque dur plein",
+      "description": "Signalé par un employé du service Achats. Disque dur plein.",
+      "categorie": 2,
+      "priorite": "haute",
+      "statut": "en_attente",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-06-02T00:32:00Z",
+      "date_maj": "2026-06-03T21:32:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 90,
+    "fields": {
+      "titre": "Accès refusé au dossier partagé",
+      "description": "Signalé par un employé du service Achats. Accès refusé au dossier partagé.",
+      "categorie": 4,
+      "priorite": "moyenne",
+      "statut": "resolu",
+      "cree_par": 3,
+      "assigne_a": 2,
+      "date_creation": "2026-07-02T14:58:00Z",
+      "date_maj": "2026-07-06T13:58:00Z",
+      "date_resolution": "2026-07-06T13:58:00Z"
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 91,
+    "fields": {
+      "titre": "Impossible de me connecter au VPN",
+      "description": "Signalé par un employé du service Comptabilité. Impossible de me connecter au VPN.",
+      "categorie": 1,
+      "priorite": "moyenne",
+      "statut": "en_cours",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-05-13T15:23:00Z",
+      "date_maj": "2026-05-15T11:23:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.ticket",
+    "pk": 92,
+    "fields": {
+      "titre": "Application métier qui plante",
+      "description": "Signalé par un employé du service Ingénierie. Application métier qui plante.",
+      "categorie": 3,
+      "priorite": "haute",
+      "statut": "nouveau",
+      "cree_par": 3,
+      "assigne_a": null,
+      "date_creation": "2026-06-07T17:19:00Z",
+      "date_maj": "2026-06-07T17:19:00Z",
+      "date_resolution": null
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 1,
+    "fields": {
+      "ticket": 1,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-29T10:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 2,
+    "fields": {
+      "ticket": 2,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-31T09:25:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 3,
+    "fields": {
+      "ticket": 3,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-14T09:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 4,
+    "fields": {
+      "ticket": 4,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-02T21:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 5,
+    "fields": {
+      "ticket": 5,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-14T07:25:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 6,
+    "fields": {
+      "ticket": 6,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-27T02:11:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 7,
+    "fields": {
+      "ticket": 7,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-28T22:50:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 8,
+    "fields": {
+      "ticket": 8,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-30T13:50:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 9,
+    "fields": {
+      "ticket": 9,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-18T08:46:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 10,
+    "fields": {
+      "ticket": 10,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-27T18:35:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 11,
+    "fields": {
+      "ticket": 11,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-21T15:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 12,
+    "fields": {
+      "ticket": 12,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-14T06:51:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 13,
+    "fields": {
+      "ticket": 13,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-21T16:05:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 14,
+    "fields": {
+      "ticket": 14,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-27T20:00:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 15,
+    "fields": {
+      "ticket": 15,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-18T13:28:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 16,
+    "fields": {
+      "ticket": 16,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-15T00:45:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 17,
+    "fields": {
+      "ticket": 17,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-20T16:11:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 18,
+    "fields": {
+      "ticket": 18,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-24T16:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 19,
+    "fields": {
+      "ticket": 19,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-23T02:56:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 20,
+    "fields": {
+      "ticket": 20,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-24T07:03:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 21,
+    "fields": {
+      "ticket": 21,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-07T03:26:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 22,
+    "fields": {
+      "ticket": 22,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-10T22:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 23,
+    "fields": {
+      "ticket": 23,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-14T06:45:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 24,
+    "fields": {
+      "ticket": 24,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-03T19:09:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 25,
+    "fields": {
+      "ticket": 25,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-27T20:29:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 26,
+    "fields": {
+      "ticket": 26,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-09T00:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 27,
+    "fields": {
+      "ticket": 27,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-04T15:13:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 28,
+    "fields": {
+      "ticket": 28,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-14T17:50:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 29,
+    "fields": {
+      "ticket": 29,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-13T06:04:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 30,
+    "fields": {
+      "ticket": 30,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-11T12:23:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 31,
+    "fields": {
+      "ticket": 31,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-28T00:31:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 32,
+    "fields": {
+      "ticket": 32,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-03T16:47:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 33,
+    "fields": {
+      "ticket": 33,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-03T11:41:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 34,
+    "fields": {
+      "ticket": 34,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-27T06:04:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 35,
+    "fields": {
+      "ticket": 35,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-17T03:17:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 36,
+    "fields": {
+      "ticket": 36,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-02T13:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 37,
+    "fields": {
+      "ticket": 37,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-09T16:15:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 38,
+    "fields": {
+      "ticket": 38,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-03T05:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 39,
+    "fields": {
+      "ticket": 39,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-14T08:03:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 40,
+    "fields": {
+      "ticket": 40,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-11T14:13:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 41,
+    "fields": {
+      "ticket": 41,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-16T20:09:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 42,
+    "fields": {
+      "ticket": 42,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-14T08:06:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 43,
+    "fields": {
+      "ticket": 43,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-24T02:59:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 44,
+    "fields": {
+      "ticket": 44,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-27T17:35:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 45,
+    "fields": {
+      "ticket": 45,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-22T08:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 46,
+    "fields": {
+      "ticket": 46,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-13T15:48:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 47,
+    "fields": {
+      "ticket": 47,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-10T23:21:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 48,
+    "fields": {
+      "ticket": 48,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-19T16:52:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 49,
+    "fields": {
+      "ticket": 49,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-16T09:41:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 50,
+    "fields": {
+      "ticket": 50,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-05T18:10:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 51,
+    "fields": {
+      "ticket": 51,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-03T02:17:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 52,
+    "fields": {
+      "ticket": 52,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-08T20:04:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 53,
+    "fields": {
+      "ticket": 53,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-08T06:11:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 54,
+    "fields": {
+      "ticket": 54,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-30T19:52:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 55,
+    "fields": {
+      "ticket": 55,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-05T20:07:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 56,
+    "fields": {
+      "ticket": 56,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-29T01:11:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 57,
+    "fields": {
+      "ticket": 57,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-23T01:39:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 58,
+    "fields": {
+      "ticket": 58,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-03T20:34:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 59,
+    "fields": {
+      "ticket": 59,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-25T09:06:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 60,
+    "fields": {
+      "ticket": 60,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-15T20:26:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 61,
+    "fields": {
+      "ticket": 61,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-06T21:39:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 62,
+    "fields": {
+      "ticket": 62,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-29T16:59:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 63,
+    "fields": {
+      "ticket": 63,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-27T08:44:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 64,
+    "fields": {
+      "ticket": 64,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-22T07:30:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 65,
+    "fields": {
+      "ticket": 65,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-28T08:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 66,
+    "fields": {
+      "ticket": 66,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-02T03:31:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 67,
+    "fields": {
+      "ticket": 67,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-24T06:11:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 68,
+    "fields": {
+      "ticket": 68,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-12T11:48:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 69,
+    "fields": {
+      "ticket": 69,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-31T06:10:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 70,
+    "fields": {
+      "ticket": 70,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-14T20:08:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 71,
+    "fields": {
+      "ticket": 71,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-28T01:21:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 72,
+    "fields": {
+      "ticket": 72,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-16T07:43:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 73,
+    "fields": {
+      "ticket": 73,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-06T18:06:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 74,
+    "fields": {
+      "ticket": 74,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-13T01:25:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 75,
+    "fields": {
+      "ticket": 75,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-22T11:30:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 76,
+    "fields": {
+      "ticket": 76,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-18T12:23:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 77,
+    "fields": {
+      "ticket": 77,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-15T11:31:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 78,
+    "fields": {
+      "ticket": 78,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-20T11:49:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 79,
+    "fields": {
+      "ticket": 79,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-04T14:42:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 80,
+    "fields": {
+      "ticket": 80,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-21T08:57:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 81,
+    "fields": {
+      "ticket": 81,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-20T18:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 82,
+    "fields": {
+      "ticket": 82,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-13T18:53:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 83,
+    "fields": {
+      "ticket": 83,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-28T15:41:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 84,
+    "fields": {
+      "ticket": 84,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-19T17:36:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 85,
+    "fields": {
+      "ticket": 85,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-22T06:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 86,
+    "fields": {
+      "ticket": 86,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-07T20:32:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 87,
+    "fields": {
+      "ticket": 87,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-13T19:56:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 88,
+    "fields": {
+      "ticket": 88,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-29T01:08:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 89,
+    "fields": {
+      "ticket": 89,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-02T00:32:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 90,
+    "fields": {
+      "ticket": 90,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-07-02T14:58:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 91,
+    "fields": {
+      "ticket": 91,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-05-13T15:23:00Z"
+    }
+  },
+  {
+    "model": "tickets.historiqueticket",
+    "pk": 92,
+    "fields": {
+      "ticket": 92,
+      "action": "Création du ticket",
+      "ancien_statut": null,
+      "nouveau_statut": "nouveau",
+      "modifie_par": 3,
+      "date_modification": "2026-06-07T17:19:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 1,
+    "fields": {
+      "ticket": 1,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-07-02T08:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 2,
+    "fields": {
+      "ticket": 3,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-18T03:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 3,
+    "fields": {
+      "ticket": 4,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-07-04T18:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 4,
+    "fields": {
+      "ticket": 8,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-31T21:50:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 5,
+    "fields": {
+      "ticket": 9,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-20T01:46:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 6,
+    "fields": {
+      "ticket": 10,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-31T05:35:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 7,
+    "fields": {
+      "ticket": 11,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-23T19:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 8,
+    "fields": {
+      "ticket": 12,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-17T22:51:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 9,
+    "fields": {
+      "ticket": 13,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-25T08:05:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 10,
+    "fields": {
+      "ticket": 18,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-25T18:12:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 11,
+    "fields": {
+      "ticket": 19,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-26T06:56:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 12,
+    "fields": {
+      "ticket": 21,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-10T05:26:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 13,
+    "fields": {
+      "ticket": 23,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-17T03:45:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 14,
+    "fields": {
+      "ticket": 24,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-07-06T18:09:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 15,
+    "fields": {
+      "ticket": 25,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-30T00:29:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 16,
+    "fields": {
+      "ticket": 30,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-13T05:23:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 17,
+    "fields": {
+      "ticket": 36,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-07-02T19:33:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 18,
+    "fields": {
+      "ticket": 37,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-09T18:15:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 19,
+    "fields": {
+      "ticket": 40,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-12T21:13:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 20,
+    "fields": {
+      "ticket": 46,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-17T10:48:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 21,
+    "fields": {
+      "ticket": 49,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-18T17:41:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 22,
+    "fields": {
+      "ticket": 51,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-07-04T04:17:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 23,
+    "fields": {
+      "ticket": 57,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-25T23:39:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 24,
+    "fields": {
+      "ticket": 58,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-07-06T08:34:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 25,
+    "fields": {
+      "ticket": 59,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-28T11:06:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 26,
+    "fields": {
+      "ticket": 63,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-28T12:44:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 27,
+    "fields": {
+      "ticket": 67,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-25T22:11:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 28,
+    "fields": {
+      "ticket": 69,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-31T12:10:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 29,
+    "fields": {
+      "ticket": 71,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-30T22:21:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 30,
+    "fields": {
+      "ticket": 73,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-07-09T09:06:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 31,
+    "fields": {
+      "ticket": 77,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-16T20:31:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 32,
+    "fields": {
+      "ticket": 79,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-05T15:42:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 33,
+    "fields": {
+      "ticket": 81,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-05-23T20:54:00Z"
+    }
+  },
+  {
+    "model": "tickets.commentaire",
+    "pk": 34,
+    "fields": {
+      "ticket": 83,
+      "auteur": 2,
+      "contenu": "Problème résolu après intervention. N'hésitez pas à recontacter le support si besoin.",
+      "date_creation": "2026-06-29T23:41:00Z"
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 5,
+    "fields": {
+      "question": "Problème avec Outlook / messagerie",
+      "mots_cles": "outlook, email, mail, courriel, messagerie, boite mail, boîte mail",
+      "solution": "Redémarrez Outlook. Si le problème persiste, videz le cache en fermant l'application puis en la relançant en mode sans échec (touche Ctrl en la lançant). Vérifiez aussi votre quota de boîte mail dans Paramètres > Compte.",
+      "categorie": 3,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 6,
+    "fields": {
+      "question": "Problème avec Teams",
+      "mots_cles": "teams, microsoft teams, visioconference, visioconférence, reunion, réunion",
+      "solution": "Vérifiez votre connexion réseau, puis déconnectez-vous et reconnectez-vous à Teams (icône profil > Se déconnecter). Si le micro/caméra ne fonctionne pas, vérifiez les autorisations dans Paramètres > Confidentialité de votre ordinateur.",
+      "categorie": 3,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 7,
+    "fields": {
+      "question": "Problème avec SAP",
+      "mots_cles": "sap, erp, transaction sap",
+      "solution": "Vérifiez que vous utilisez bien vos identifiants SAP (différents de votre compte Windows). En cas de message d'erreur bloquant ou de droits manquants sur une transaction, un technicien devra vérifier votre profil utilisateur SAP.",
+      "categorie": 3,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 8,
+    "fields": {
+      "question": "Ordinateur lent",
+      "mots_cles": "lent, lenteur, rame, plante, freeze, bloque, bloqué",
+      "solution": "Redémarrez votre ordinateur (cela résout la majorité des ralentissements liés à la mémoire). Fermez les applications inutiles en arrière-plan. Si la lenteur persiste après redémarrage, un technicien vérifiera l'état du disque et les mises à jour en attente.",
+      "categorie": 2,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 9,
+    "fields": {
+      "question": "Écran bleu / plantage système",
+      "mots_cles": "ecran bleu, écran bleu, blue screen, plantage, redemarre seul, redémarre seul",
+      "solution": "Notez le code d'erreur affiché si possible (photo avec votre téléphone) et redémarrez le poste. Si l'écran bleu revient plusieurs fois, ne continuez pas à l'utiliser : contactez immédiatement un technicien, cela peut indiquer un problème matériel.",
+      "categorie": 2,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 10,
+    "fields": {
+      "question": "Badge d'accès ne fonctionne pas",
+      "mots_cles": "badge, acces batiment, accès bâtiment, porte, controle acces, contrôle accès",
+      "solution": "Vérifiez que votre badge n'est pas endommagé ou démagnétisé. Ce type de demande est traité par le service HSE en lien avec l'IT : créez un ticket en catégorie Compte, un technicien redirigera si besoin.",
+      "categorie": 4,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 11,
+    "fields": {
+      "question": "Demande d'installation d'un logiciel",
+      "mots_cles": "installer, installation, nouveau logiciel, demande logiciel",
+      "solution": "Toute installation de logiciel doit être validée par l'IT pour des raisons de licence et de sécurité. Précisez le nom exact du logiciel et la raison professionnelle dans votre ticket : un technicien traitera la demande sous 48h en semaine.",
+      "categorie": 3,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 12,
+    "fields": {
+      "question": "Fichiers ou dossier partagé introuvable",
+      "mots_cles": "dossier partage, dossier partagé, fichier introuvable, lecteur reseau, lecteur réseau, drive",
+      "solution": "Vérifiez que vous êtes bien connecté au VPN si vous travaillez à distance. Essayez de reconnecter le lecteur réseau (clic droit sur Ce PC > Connecter un lecteur réseau). Si le dossier reste invisible, vos droits d'accès doivent être vérifiés par un technicien.",
+      "categorie": 1,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 13,
+    "fields": {
+      "question": "Casque ou audio ne fonctionne pas",
+      "mots_cles": "casque, audio, son, micro, haut-parleur, haut parleur",
+      "solution": "Vérifiez que le bon périphérique audio est sélectionné par défaut (icône haut-parleur en bas à droite de l'écran). Débranchez et rebranchez le casque. Testez-le sur un autre poste si possible pour vérifier qu'il n'est pas défectueux.",
+      "categorie": 2,
+      "actif": true
+    }
+  },
+  {
+    "model": "ai_assistant.reponseautomatique",
+    "pk": 14,
+    "fields": {
+      "question": "Photocopieuse ou scanner en panne",
+      "mots_cles": "photocopieuse, scanner, scan, copieur, numeriser, numériser",
+      "solution": "Vérifiez le niveau de papier et de toner de l'appareil, et qu'aucun voyant d'erreur n'est allumé. Redémarrez la machine (bouton marche/arrêt). Si le voyant d'erreur persiste, un technicien devra intervenir sur place.",
+      "categorie": 2,
+      "actif": true
+    }
+  }
+]
