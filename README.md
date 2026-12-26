@@ -15,6 +15,7 @@ statistique, et un assistant IA de premier niveau de support.
 ---
 
 ## Aperçu
+[![Architecture diagram of saritaaa777/ficosa-stage](https://gitdiagram.com/saritaaa777/ficosa-stage/diagram.png)](https://gitdiagram.com/saritaaa777/ficosa-stage?utm_source=readme&utm_medium=picture)
 
 ### Tableau de bord
 ![Tableau de bord](screenshots/dashboard.png)
